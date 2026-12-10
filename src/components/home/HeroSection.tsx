@@ -41,9 +41,9 @@ export function HeroSection() {
             </span>
           </div>
 
-          <h1 className="mt-7 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.04] tracking-tight text-[#F7F7FF] sm:text-5xl lg:text-[3.9rem]">
+          <h1 className="mt-7 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.08] tracking-tight text-[#F7F7FF] sm:text-5xl lg:text-[3.85rem]">
             Need creative work done?{" "}
-            <span className="block font-[family-name:var(--font-serif-accent)] text-[1.1em] font-normal italic text-[#786BFF]">
+            <span className="block font-[family-name:var(--font-serif-accent)] font-semibold italic text-[#786BFF]">
               We&apos;ve got you covered.
             </span>
           </h1>
