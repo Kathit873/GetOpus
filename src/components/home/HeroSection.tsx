@@ -1,36 +1,73 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Check, Layers, Search } from "lucide-react";
 import { ParallaxLayer } from "@/components/Reveal";
+import { DrawRule, Magnetic, WordReveal } from "@/components/MotionPrimitives";
 
 const BRIEF_SCOPES = {
   video: {
     label: "Video Editing",
     items: [
-      "YouTube Video Editing (Long-Form)",
-      "Instagram Reels (Short-Form Video)",
-      "Colour, Audio & Subtitles Included",
+      {
+        title: "YouTube Video Editing (Long-Form)",
+        note: "Cuts, pacing, colour, audio & motion graphics",
+      },
+      {
+        title: "Instagram Reels (Short-Form Video)",
+        note: "Scroll-stopping hooks, captions & SFX sync",
+      },
+      {
+        title: "Colour, Audio & Subtitles Included",
+        note: "Consistent broadcast-ready polish every export",
+      },
     ],
   },
   design: {
     label: "Social Design",
     items: [
-      "Multi-Slide Carousel Posts",
-      "Campaign Instagram Stories",
-      "Brand-Aligned Static Posts",
+      {
+        title: "Multi-Slide Carousel Posts",
+        note: "Educational & product storytelling decks",
+      },
+      {
+        title: "Campaign Instagram Stories",
+        note: "Launch announcements, offers & safe zones",
+      },
+      {
+        title: "Brand-Aligned Static Posts",
+        note: "Crisp single-frame feed creatives",
+      },
     ],
   },
 } as const;
 
+type DossierMode = "brief" | "spread" | "loupe";
+
 export function HeroSection() {
   const [activeScope, setActiveScope] = useState<"video" | "design">("video");
+  const [dossierMode, setDossierMode] = useState<DossierMode>("brief");
+  const [stampKey, setStampKey] = useState(0);
+  const [loupePos, setLoupePos] = useState({ x: 50, y: 50, active: false });
+  const dossierRef = useRef<HTMLDivElement | null>(null);
+
+  const handleDossierMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (dossierMode !== "loupe") return;
+    const rect = dossierRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setLoupePos({ x, y, active: true });
+  };
+
+  const isSpread = dossierMode === "spread";
+  const isLoupe = dossierMode === "loupe";
 
   return (
-    <section className="on-dark relative flex min-h-[100svh] items-center overflow-hidden bg-[#0D0C14] pt-28 pb-20 lg:pt-32 lg:pb-24">
-      {/* Full-bleed atmospheric studio photography (Meteoric Boost style) */}
+    <section className="on-dark relative flex min-h-[100svh] items-center overflow-hidden bg-[var(--bg-obsidian)] pt-28 pb-20 transition-colors duration-300 lg:pt-32 lg:pb-24">
+      {/* Full-bleed atmospheric studio photography */}
       <div className="pointer-events-none absolute inset-0">
         <Image
           src="/images/hero-studio.jpg"
@@ -40,152 +77,275 @@ export function HeroSection() {
           sizes="100vw"
           className="object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0C14] via-[#0D0C14]/88 to-[#0D0C14]/55" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0C14] via-transparent to-[#0D0C14]/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-obsidian)] via-[var(--bg-obsidian)]/88 to-[var(--bg-obsidian)]/55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-obsidian)] via-transparent to-[var(--bg-obsidian)]/70" />
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-end gap-12 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-end gap-14 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
         {/* Left Editorial Copy */}
-        <div className="animate-page-enter lg:col-span-7">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2B842]">
+        <div className="lg:col-span-7">
+          <p className="animate-page-enter text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
             Your On-Demand Creative Partner
           </p>
 
-          <h1 className="mt-6 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.06] tracking-tight text-[#F5F1E8] sm:text-5xl lg:text-[3.9rem]">
-            Need creative work done?{" "}
-            <span className="block font-semibold italic text-[#E2B842]">
-              We&apos;ve got you covered.
+          <h1 className="mt-6 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.06] tracking-tight text-[var(--text-light)] sm:text-5xl lg:text-[3.9rem]">
+            <WordReveal text="Need creative work done?" />
+            <span className="block">
+              <WordReveal
+                text="We've got you covered."
+                delay={220}
+                highlightWords={["We've", "got", "you", "covered."]}
+                highlightClassName="font-semibold italic text-[var(--accent-gold)]"
+              />
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#A8A399] sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-light-muted)] sm:text-lg">
             We help businesses with video editing, social media designs and
             other creative work. We find the right people and manage the work
             from start to finish.
           </p>
 
-          <p className="mt-4 text-xs font-medium uppercase tracking-[0.18em] text-[#F5F1E8]/85">
+          <p className="mt-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--text-light)]/85">
             One place for all your creative needs.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-5">
-            <Link
-              href="/contact"
-              className="cta-wipe inline-flex items-center gap-2.5 rounded-[2px] bg-[#E2B842] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#171715] transition-colors duration-300 [--cta-wipe-bg:#F5F1E8]"
-            >
-              <span>Get a Quote</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+          <div className="mt-9 flex flex-wrap items-center gap-6">
+            <Magnetic strength={0.22}>
+              <Link
+                href="/contact"
+                className="cta-wipe inline-flex items-center gap-2.5 rounded-[2px] bg-[var(--accent-gold)] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-colors duration-300 [--cta-wipe-bg:var(--text-light)]"
+              >
+                <span>Get a Quote</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </Magnetic>
 
             <a
               href="#services"
-              className="group inline-flex items-center gap-2 border-b border-[#F5F1E8]/30 pb-1 text-sm font-medium text-[#F5F1E8] transition-colors hover:border-[#E2B842] hover:text-[#E2B842]"
+              className="editorial-link group gap-2 pb-1 text-sm font-medium text-[var(--text-light)] transition-colors hover:text-[var(--accent-gold)]"
             >
               <span>Explore Services</span>
               <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </a>
           </div>
 
-          {/* Hairline Bottom Pillars */}
-          <div className="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-[#F5F1E8]/15 pt-7">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
-                01 / Contact
-              </p>
-              <p className="mt-1.5 text-sm font-medium text-[#F5F1E8]">
-                Single Point of Contact
-              </p>
-            </div>
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
-                02 / Workflow
-              </p>
-              <p className="mt-1.5 text-sm font-medium text-[#F5F1E8]">
-                End-to-End Managed
-              </p>
-            </div>
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
-                03 / Standard
-              </p>
-              <p className="mt-1.5 text-sm font-medium text-[#F5F1E8]">
-                Brief-Checked Quality
-              </p>
-            </div>
+          <DrawRule className="mt-12 max-w-xl" delay={300} />
+
+          {/* Interactive Pillars */}
+          <div className="mt-7 grid max-w-xl grid-cols-3 gap-6">
+            {[
+              { code: "01 / Contact", label: "Single Point of Contact" },
+              { code: "02 / Workflow", label: "End-to-End Managed" },
+              { code: "03 / Standard", label: "Brief-Checked Quality" },
+            ].map((item) => (
+              <div
+                key={item.code}
+                className="group transition-transform duration-200 hover:-translate-y-0.5"
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)] transition-transform duration-200 group-hover:translate-x-0.5">
+                  {item.code}
+                </p>
+                <p className="mt-1.5 text-sm font-medium text-[var(--text-light)]">
+                  {item.label}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Right Tactile Paper Brief Card (Madhur Virli inspired paper card on dark obsidian) */}
+        {/* Right Tactile Stacked Paper Production Dossier (Madhur Virli inspired!) */}
         <div className="lg:col-span-5">
-          <ParallaxLayer speed={-0.02}>
-            <div
-              data-cursor="preview"
-              data-cursor-label="BRIEF"
-              className="border border-[#171715]/20 bg-[#EFE5D6] p-7 text-[#171715] shadow-[10px_10px_0px_rgba(226,184,66,0.22)] sm:p-8"
-            >
-              <div className="flex items-center justify-between border-b border-[#171715]/15 pb-4">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#AD4A3B]">
-                    Creative Brief Desk
+          <ParallaxLayer speed={-0.025}>
+            <div className="relative pt-6 sm:px-3">
+              {/* Underlying Sheet 2 (fans out when Spread is active or on hover) */}
+              <div
+                aria-hidden="true"
+                className={`absolute inset-x-4 bottom-2 top-8 border border-[#171715]/25 bg-[var(--bg-cream-deep)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isSpread
+                    ? "-translate-x-5 -translate-y-4 -rotate-3 shadow-lg"
+                    : "-translate-x-1.5 translate-y-1.5 -rotate-1"
+                }`}
+              >
+                <div className="airmail-stripe h-1.5 w-full opacity-80" />
+                {isSpread && (
+                  <p className="px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-dark)]">
+                    Sheet 02 — Vetted Talent Match
                   </p>
-                  <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-bold text-[#171715]">
-                    What we handle for you
+                )}
+              </div>
+
+              {/* Underlying Sheet 3 */}
+              <div
+                aria-hidden="true"
+                className={`absolute inset-x-4 bottom-2 top-8 border border-[#171715]/25 bg-[#dfd0b8] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isSpread
+                    ? "translate-x-5 -translate-y-2 rotate-3 shadow-lg"
+                    : "translate-x-2 translate-y-2.5 rotate-1"
+                }`}
+              >
+                {isSpread && (
+                  <p className="px-4 py-2 text-right text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
+                    Sheet 03 — Quality Assurance
                   </p>
+                )}
+              </div>
+
+              {/* Main Interactive Paper Dossier */}
+              <div
+                ref={dossierRef}
+                onMouseMove={handleDossierMove}
+                onMouseLeave={() =>
+                  setLoupePos((prev) => ({ ...prev, active: false }))
+                }
+                data-cursor="preview"
+                data-cursor-label={isLoupe ? "LOUPE" : "INSPECT"}
+                className={`relative border border-[#171715]/25 bg-[var(--bg-cream)] text-[var(--ink-dark)] shadow-[10px_10px_0px_rgba(226,184,66,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isSpread ? "translate-y-3 rotate-[0.5deg]" : "hover:-translate-y-1"
+                }`}
+              >
+                {/* Stationery Airmail Trim */}
+                <div className="airmail-stripe h-1.5 w-full" />
+
+                <div className="p-6 sm:p-8">
+                  {/* Dossier Header + Interactive Mode Switcher */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule-light)] pb-4">
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-terracotta)]">
+                        Creative Brief Desk
+                      </p>
+                      <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--ink-dark)]">
+                        What we handle for you
+                      </p>
+                    </div>
+
+                    <div
+                      role="group"
+                      aria-label="Inspect brief folder"
+                      className="inline-flex border border-[#171715]/20 bg-[var(--bg-cream-deep)] p-0.5"
+                    >
+                      {(
+                        [
+                          { id: "brief", label: "Brief", icon: Check },
+                          { id: "spread", label: "Spread", icon: Layers },
+                          { id: "loupe", label: "Loupe", icon: Search },
+                        ] as const
+                      ).map((tab) => {
+                        const Icon = tab.icon;
+                        const active = dossierMode === tab.id;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => setDossierMode(tab.id)}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                              active
+                                ? "bg-[var(--ink-dark)] text-[var(--bg-cream)]"
+                                : "text-[var(--ink-muted)] hover:text-[var(--ink-dark)]"
+                            }`}
+                          >
+                            <Icon className="h-3 w-3" />
+                            <span>{tab.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Scope Tabs */}
+                  <div className="mt-5 grid grid-cols-2 border border-[#171715]/18 bg-[var(--bg-cream-deep)]">
+                    <button
+                      type="button"
+                      onClick={() => setActiveScope("video")}
+                      className={`py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+                        activeScope === "video"
+                          ? "bg-[var(--ink-dark)] text-[var(--bg-cream)]"
+                          : "text-[var(--ink-muted)] hover:text-[var(--ink-dark)]"
+                      }`}
+                    >
+                      Video Editing
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveScope("design")}
+                      className={`py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+                        activeScope === "design"
+                          ? "bg-[var(--ink-dark)] text-[var(--bg-cream)]"
+                          : "text-[var(--ink-muted)] hover:text-[var(--ink-dark)]"
+                      }`}
+                    >
+                      Social Design
+                    </button>
+                  </div>
+
+                  <ul className="mt-5 divide-y divide-[var(--rule-light)]">
+                    {BRIEF_SCOPES[activeScope].items.map((item) => (
+                      <li
+                        key={item.title}
+                        className="group flex items-start justify-between gap-3 py-3 transition-all duration-200 hover:bg-[var(--bg-cream-deep)]/50 hover:px-2"
+                      >
+                        <div className="flex items-start gap-3">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)] transition-transform duration-200 group-hover:scale-110" />
+                          <div>
+                            <span className="block text-sm font-semibold text-[var(--ink-dark)]">
+                              {item.title}
+                            </span>
+                            <span className="mt-0.5 block text-xs text-[var(--ink-muted)]">
+                              {item.note}
+                            </span>
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Interactive QA Stamp + Footer */}
+                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-[var(--rule-light)] pt-4">
+                    <button
+                      key={stampKey}
+                      type="button"
+                      onClick={() => setStampKey((k) => k + 1)}
+                      title="Click to stamp QA approval"
+                      className="animate-stamp-press inline-flex items-center gap-1.5 border-2 border-[var(--accent-terracotta)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-terracotta)] transition-colors hover:bg-[var(--accent-terracotta)] hover:text-[var(--bg-cream)]"
+                    >
+                      QA CHECKED • OPUS
+                    </button>
+
+                    <Link
+                      href="/contact"
+                      className="editorial-link gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-colors hover:text-[var(--accent-terracotta)]"
+                    >
+                      <span>Start Brief</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+
+                  {isLoupe && (
+                    <p className="mt-3 text-[11px] font-medium text-[var(--accent-terracotta)]">
+                      Move your cursor over this card to inspect micro-details with the Diamond Loupe.
+                    </p>
+                  )}
                 </div>
-                <span className="border border-[#171715]/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5C574F]">
-                  Managed
-                </span>
-              </div>
 
-              {/* Clean Paper Tabs */}
-              <div className="mt-5 grid grid-cols-2 border border-[#171715]/18 bg-[#E4D7C3]">
-                <button
-                  type="button"
-                  onClick={() => setActiveScope("video")}
-                  className={`py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
-                    activeScope === "video"
-                      ? "bg-[#171715] text-[#EFE5D6]"
-                      : "text-[#5C574F] hover:text-[#171715]"
-                  }`}
-                >
-                  Video Editing
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveScope("design")}
-                  className={`py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
-                    activeScope === "design"
-                      ? "bg-[#171715] text-[#EFE5D6]"
-                      : "text-[#5C574F] hover:text-[#171715]"
-                  }`}
-                >
-                  Social Design
-                </button>
-              </div>
-
-              <ul className="mt-5 divide-y divide-[#171715]/12">
-                {BRIEF_SCOPES[activeScope].items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-3 py-3 text-sm font-medium text-[#171715]"
+                {/* Interactive Diamond Loupe Lens Overlay (when Loupe mode is toggled) */}
+                {isLoupe && loupePos.active && (
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      left: `${loupePos.x}%`,
+                      top: `${loupePos.y}%`,
+                    }}
+                    className="pointer-events-none absolute z-20 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-[var(--ink-dark)] bg-[var(--bg-cream)]/90 p-3 text-center shadow-2xl backdrop-blur-sm"
                   >
-                    <Check className="h-4 w-4 shrink-0 text-[#AD4A3B]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 flex items-center justify-between border-t border-[#171715]/15 pt-4">
-                <span className="text-xs text-[#5C574F]">
-                  One-time or ongoing support
-                </span>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#171715] transition-colors hover:text-[#AD4A3B]"
-                >
-                  <span>Start Brief</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
+                    <Search className="h-4 w-4 text-[var(--accent-terracotta)]" />
+                    <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--ink-dark)]">
+                      Loupe Check
+                    </span>
+                    <span className="mt-0.5 text-[9px] leading-tight text-[var(--ink-muted)]">
+                      Audio, cuts &amp; brief verified
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           </ParallaxLayer>

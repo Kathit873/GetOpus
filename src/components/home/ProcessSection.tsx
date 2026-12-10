@@ -1,53 +1,86 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { HOW_IT_WORKS_STEPS } from "@/config/site";
 import { Reveal } from "@/components/Reveal";
+import { DrawRule, WordReveal } from "@/components/MotionPrimitives";
 
 export function ProcessSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(false);
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HOW_IT_WORKS_STEPS.length);
+    }, 2600);
+    return () => window.clearInterval(timer);
+  }, [autoPlay]);
 
   return (
     <section
       id="how-it-works"
-      className="on-dark relative border-t border-[#F5F1E8]/12 bg-[#0D0C14] py-24 lg:py-32"
+      className="on-dark relative border-t border-[var(--rule-dark)] bg-[var(--bg-obsidian)] py-24 transition-colors duration-300 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2B842]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
                 How It Works
               </p>
-              <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#F5F1E8] sm:text-4xl lg:text-5xl">
-                Five clear steps from{" "}
-                <span className="font-semibold italic text-[#E2B842]">
-                  brief to delivery.
-                </span>
+              <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-light)] sm:text-4xl lg:text-5xl">
+                <WordReveal
+                  text="Five clear steps from brief to delivery."
+                  highlightWords={["brief", "to", "delivery."]}
+                  highlightClassName="font-semibold italic text-[var(--accent-gold)]"
+                />
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#A8A399] sm:text-base">
-              You experience GetOpus as one responsive partner—while we handle
-              talent selection, coordination, and quality review behind the
-              scenes.
-            </p>
+
+            <div className="flex flex-col items-start gap-4 lg:items-end">
+              <p className="max-w-md text-sm leading-relaxed text-[var(--text-light-muted)] sm:text-base lg:text-right">
+                You experience GetOpus as one responsive partner—while we
+                handle talent selection, coordination, and quality review behind
+                the scenes.
+              </p>
+              <button
+                type="button"
+                onClick={() => setAutoPlay((p) => !p)}
+                className="inline-flex items-center gap-2 border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-light)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+              >
+                {autoPlay ? (
+                  <>
+                    <Pause className="h-3 w-3" />
+                    <span>Pause Sequence</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-3 w-3" />
+                    <span>Play Sequence</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </Reveal>
 
         {/* Connected Progress Rule */}
         <div className="mt-14 hidden lg:block">
-          <div className="relative h-px w-full bg-[#F5F1E8]/15">
+          <DrawRule />
+          <div className="-mt-px relative h-[2px] w-full">
             <div
               style={{
                 width: `${((activeIndex + 1) / HOW_IT_WORKS_STEPS.length) * 100}%`,
               }}
-              className="h-full bg-[#E2B842] transition-all duration-500 ease-out"
+              className="h-full bg-[var(--accent-gold)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
             />
           </div>
         </div>
 
         {/* 5-Stage Architectural Columns */}
-        <div className="mt-8 grid gap-px border border-[#F5F1E8]/14 bg-[#F5F1E8]/14 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-8 grid gap-px border border-[var(--rule-dark)] bg-[var(--rule-dark)] sm:grid-cols-2 lg:grid-cols-5">
           {HOW_IT_WORKS_STEPS.map((step, index) => {
             const isActive = activeIndex === index;
 
@@ -55,43 +88,62 @@ export function ProcessSection() {
               <Reveal key={step.number} delay={index * 55}>
                 <button
                   type="button"
-                  onClick={() => setActiveIndex(index)}
-                  onMouseEnter={() => setActiveIndex(index)}
+                  onClick={() => {
+                    setAutoPlay(false);
+                    setActiveIndex(index);
+                  }}
+                  onMouseEnter={() => {
+                    if (!autoPlay) setActiveIndex(index);
+                  }}
                   aria-pressed={isActive}
-                  className={`flex h-full w-full flex-col justify-between p-6 text-left transition-colors duration-200 ${
+                  className={`group relative flex h-full w-full flex-col justify-between p-6 text-left transition-all duration-300 ${
                     isActive
-                      ? "bg-[#15141F]"
-                      : "bg-[#0D0C14] hover:bg-[#15141F]/65"
+                      ? "bg-[var(--bg-obsidian-soft)]"
+                      : "bg-[var(--bg-obsidian)] hover:bg-[var(--bg-obsidian-soft)]/70"
                   }`}
                 >
+                  {/* Top Active Accent Sweep */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 top-0 h-[2px] origin-left bg-[var(--accent-gold)] transition-transform duration-300 ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+
                   <div>
                     <div className="flex items-center justify-between">
                       <span
-                        className={`text-xs font-semibold tabular-nums tracking-[0.18em] ${
-                          isActive ? "text-[#E2B842]" : "text-[#A8A399]"
+                        className={`text-xs font-semibold tabular-nums tracking-[0.18em] transition-transform duration-200 ${
+                          isActive
+                            ? "translate-x-0.5 text-[var(--accent-gold)]"
+                            : "text-[var(--text-light-muted)]"
                         }`}
                       >
                         {step.number}
                       </span>
                       <span
-                        className={`h-2 w-2 rounded-full transition-colors ${
-                          isActive ? "bg-[#E2B842]" : "bg-[#F5F1E8]/20"
+                        className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                          isActive
+                            ? "scale-125 bg-[var(--accent-gold)]"
+                            : "bg-[var(--text-light)]/20"
                         }`}
                       />
                     </div>
 
-                    <h3 className="mt-6 font-[family-name:var(--font-display)] text-lg font-bold leading-snug text-[#F5F1E8]">
+                    <h3 className="mt-6 font-[family-name:var(--font-display)] text-lg font-bold leading-snug text-[var(--text-light)] transition-transform duration-200 group-hover:translate-x-0.5">
                       {step.title}
                     </h3>
-                    <p className="mt-3 text-xs leading-relaxed text-[#A8A399] sm:text-sm">
+                    <p className="mt-3 text-xs leading-relaxed text-[var(--text-light-muted)] sm:text-sm">
                       {step.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 border-t border-[#F5F1E8]/10 pt-4">
+                  <div className="mt-6 border-t border-[var(--rule-dark)] pt-4">
                     <p
-                      className={`text-xs leading-relaxed ${
-                        isActive ? "text-[#F5F1E8]/90" : "text-[#A8A399]/75"
+                      className={`text-xs leading-relaxed transition-colors ${
+                        isActive
+                          ? "text-[var(--text-light)]/90"
+                          : "text-[var(--text-light-muted)]/75"
                       }`}
                     >
                       {step.detail}

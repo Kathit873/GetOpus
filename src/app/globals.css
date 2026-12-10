@@ -28,22 +28,23 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #0d0c14;
-  color: #f5f1e8;
+  background-color: var(--bg-obsidian);
+  color: var(--text-light);
 }
 
 body {
-  background-color: #0d0c14;
-  color: #f5f1e8;
+  background-color: var(--bg-obsidian);
+  color: var(--text-light);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 420ms ease, color 300ms ease;
 }
 
 ::selection {
-  background-color: #e2b842;
-  color: #171715;
+  background-color: var(--accent-gold);
+  color: var(--ink-dark);
 }
 
 /* Meteoric-style editorial wipe button */
@@ -58,13 +59,53 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: var(--cta-wipe-bg, #f5f1e8);
+  background-color: var(--cta-wipe-bg, var(--text-light));
   transform: translateY(101%);
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cta-wipe:hover::before {
   transform: translateY(0%);
+}
+
+/* Madhur Virli-inspired tactile stationery airmail stripe */
+.airmail-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--accent-terracotta) 0px,
+    var(--accent-terracotta) 7px,
+    transparent 7px,
+    transparent 13px,
+    var(--accent-gold) 13px,
+    var(--accent-gold) 20px,
+    transparent 20px,
+    transparent 26px
+  );
+}
+
+/* Animated editorial link underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 /* Marquee animation */
@@ -87,6 +128,23 @@ body {
   animation-play-state: paused;
 }
 
+/* Subtle stamp pop */
+@keyframes stamp-press {
+  0% {
+    transform: scale(1.18) rotate(-8deg);
+  }
+  60% {
+    transform: scale(0.94) rotate(-5deg);
+  }
+  100% {
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.animate-stamp-press {
+  animation: stamp-press 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Smooth page enter */
 @keyframes page-enter {
   from {
@@ -105,7 +163,7 @@ body {
 
 /* Accessible focus ring */
 *:focus-visible {
-  outline: 2px solid #e2b842;
+  outline: 2px solid var(--accent-gold);
   outline-offset: 3px;
 }
 
@@ -117,7 +175,7 @@ body {
   }
 }
 
-/* Universal Editorial Text Hover Interactions */
+/* Universal Rich Editorial Text Hover Interactions */
 @media (hover: hover) {
   main h1,
   main h2,
@@ -131,12 +189,16 @@ body {
     transition:
       opacity 220ms ease,
       color 220ms ease,
-      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      letter-spacing 240ms ease;
   }
 
   .on-dark h1:hover,
   .on-dark h2:hover,
-  .on-dark h3:hover,
+  .on-dark h3:hover {
+    color: #ffffff;
+  }
+
   .on-dark p:not([role="alert"]):hover,
   .on-dark li:hover,
   .on-dark label:hover,
@@ -157,24 +219,30 @@ body {
   .on-dark h1:hover span,
   .on-dark h2:hover span,
   .on-dark h3:hover span {
-    color: #f3cf68;
+    color: var(--accent-gold);
   }
 
   .on-light h1:hover span,
   .on-light h2:hover span,
   .on-light h3:hover span {
-    color: #ad4a3b;
+    color: var(--accent-terracotta);
+  }
+
+  main li:hover,
+  footer li:hover {
+    transform: translateX(3px);
   }
 
   .marquee-wrapper span {
+    display: inline-block;
     transition:
       color 240ms ease,
-      opacity 240ms ease;
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .marquee-wrapper span:hover {
-    color: #ad4a3b;
-    opacity: 1;
+    color: var(--accent-terracotta);
+    transform: translateY(-3px) scale(1.04);
   }
 }
 
@@ -185,7 +253,8 @@ body {
   }
 
   .animate-opus-marquee,
-  .animate-page-enter {
+  .animate-page-enter,
+  .animate-stamp-press {
     animation: none !important;
     transform: none !important;
   }

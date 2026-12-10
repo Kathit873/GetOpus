@@ -226,8 +226,10 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="on-light border border-[#171715]/20 bg-[#EFE5D6] p-7 text-[#171715] shadow-[10px_10px_0px_rgba(226,184,66,0.2)] sm:p-10"
+      className="on-light relative border border-[#171715]/20 bg-[var(--bg-cream)] text-[var(--ink-dark)] shadow-[10px_10px_0px_rgba(226,184,66,0.2)] transition-shadow duration-300 hover:shadow-[12px_12px_0px_var(--accent-gold)]"
     >
+      <div className="airmail-stripe h-1.5 w-full" />
+      <div className="p-7 sm:p-10">
       {status === "error" && serverMessage && (
         <div
           role="alert"
@@ -509,6 +511,7 @@ export function ContactForm() {
             </>
           )}
         </button>
+      </div>
       </div>
     </form>
   );

@@ -4,6 +4,8 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StudioCursor } from "@/components/StudioCursor";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { StudioThemeDock } from "@/components/StudioThemeDock";
 import { SITE_CONFIG } from "@/config/site";
 
 const inter = Inter({
@@ -54,11 +56,12 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${poppins.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-[#0D0C14] text-[#F5F1E8] antialiased">
+      <body className="flex min-h-full flex-col bg-[var(--bg-obsidian)] text-[var(--text-light)] antialiased">
+        <ScrollProgressBar />
         <StudioCursor />
         <a
           href="#main"
-          className="sr-only bg-[#E2B842] px-5 py-2.5 text-sm font-semibold text-[#171715] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
+          className="sr-only bg-[var(--accent-gold)] px-5 py-2.5 text-sm font-semibold text-[var(--ink-dark)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
         >
           Skip to content
         </a>
@@ -67,6 +70,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <StudioThemeDock />
       </body>
     </html>
   );

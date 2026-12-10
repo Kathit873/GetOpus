@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUp, Globe, Mail, MessageSquare } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { Magnetic } from "./MotionPrimitives";
 import { SITE_CONFIG } from "@/config/site";
 
 function FooterChannelIcon({ id }: { id: string }) {
@@ -14,10 +15,11 @@ function FooterChannelIcon({ id }: { id: string }) {
         height="14"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#E2B842"
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        className="text-[var(--accent-gold)]"
         aria-hidden="true"
       >
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -27,12 +29,12 @@ function FooterChannelIcon({ id }: { id: string }) {
     );
   }
   if (id === "website") {
-    return <Globe className="h-3.5 w-3.5 text-[#E2B842]" />;
+    return <Globe className="h-3.5 w-3.5 text-[var(--accent-gold)]" />;
   }
   if (id === "whatsapp") {
-    return <MessageSquare className="h-3.5 w-3.5 text-[#E2B842]" />;
+    return <MessageSquare className="h-3.5 w-3.5 text-[var(--accent-gold)]" />;
   }
-  return <Mail className="h-3.5 w-3.5 text-[#E2B842]" />;
+  return <Mail className="h-3.5 w-3.5 text-[var(--accent-gold)]" />;
 }
 
 export function Footer() {
@@ -41,31 +43,38 @@ export function Footer() {
   };
 
   return (
-    <footer className="on-dark relative border-t border-[#F5F1E8]/12 bg-[#0D0C14]">
+    <footer className="on-dark relative border-t border-[var(--rule-dark)] bg-[var(--bg-obsidian)] transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-5">
-            <Link href="/" className="inline-block">
+            <Link
+              href="/"
+              className="inline-block transition-transform duration-200 hover:scale-[1.03]"
+            >
               <BrandLogo />
             </Link>
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
               {SITE_CONFIG.tagline}
             </p>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#A8A399]">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--text-light-muted)]">
               {SITE_CONFIG.shortPitch}
             </p>
-            <Link
-              href="/contact"
-              className="cta-wipe mt-7 inline-flex items-center justify-center rounded-[2px] border border-[#F5F1E8]/25 bg-transparent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8] transition-colors hover:text-[#171715] [--cta-wipe-bg:#E2B842]"
-            >
-              Get a Quote
-            </Link>
+            <div className="mt-7">
+              <Magnetic strength={0.18}>
+                <Link
+                  href="/contact"
+                  className="cta-wipe inline-flex items-center justify-center rounded-[2px] border border-[var(--text-light)]/25 bg-transparent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-light)] transition-colors hover:text-[var(--ink-dark)] [--cta-wipe-bg:var(--accent-gold)]"
+                >
+                  Get a Quote
+                </Link>
+              </Magnetic>
+            </div>
           </div>
 
           {/* Navigation Column */}
           <div className="lg:col-span-3">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
               Navigation
             </p>
             <ul className="mt-5 space-y-3">
@@ -73,7 +82,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#A8A399] transition-colors hover:text-[#F5F1E8]"
+                    className="editorial-link text-sm text-[var(--text-light-muted)] transition-colors hover:text-[var(--text-light)]"
                   >
                     {link.label}
                   </Link>
@@ -82,7 +91,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#faqs"
-                  className="text-sm text-[#A8A399] transition-colors hover:text-[#F5F1E8]"
+                  className="editorial-link text-sm text-[var(--text-light-muted)] transition-colors hover:text-[var(--text-light)]"
                 >
                   FAQs
                 </Link>
@@ -92,16 +101,16 @@ export function Footer() {
 
           {/* Channels Column */}
           <div className="lg:col-span-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
               Reference &amp; Contact
             </p>
-            <ul className="mt-5 divide-y divide-[#F5F1E8]/10 border-y border-[#F5F1E8]/10">
+            <ul className="mt-5 divide-y divide-[var(--rule-dark)] border-y border-[var(--rule-dark)]">
               {SITE_CONFIG.contactChannels.map((channel) => (
                 <li
                   key={channel.id}
                   className="flex items-center justify-between gap-3 py-3 text-sm"
                 >
-                  <span className="flex items-center gap-2 text-[#A8A399]">
+                  <span className="flex items-center gap-2 text-[var(--text-light-muted)]">
                     <FooterChannelIcon id={channel.id} />
                     <span>{channel.label}</span>
                   </span>
@@ -110,12 +119,12 @@ export function Footer() {
                       href={channel.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-[#F5F1E8] hover:text-[#E2B842]"
+                      className="editorial-link font-medium text-[var(--text-light)] hover:text-[var(--accent-gold)]"
                     >
                       {channel.value}
                     </a>
                   ) : (
-                    <span className="truncate text-xs text-[#A8A399]">
+                    <span className="truncate text-xs text-[var(--text-light-muted)]">
                       {channel.value}
                     </span>
                   )}
@@ -126,8 +135,8 @@ export function Footer() {
         </div>
 
         {/* Bottom Rule */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#F5F1E8]/12 pt-8 sm:flex-row sm:items-center">
-          <p className="text-xs text-[#A8A399]">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[var(--rule-dark)] pt-8 sm:flex-row sm:items-center">
+          <p className="text-xs text-[var(--text-light-muted)]">
             © 2026 {SITE_CONFIG.brandName} ({SITE_CONFIG.domain}). Your On-Demand
             Creative Partner.
           </p>
@@ -135,10 +144,10 @@ export function Footer() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[#A8A399] transition-colors hover:text-[#F5F1E8]"
+            className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-light-muted)] transition-colors hover:text-[var(--text-light)]"
           >
             <span>Back to top</span>
-            <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
+            <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-1" />
           </button>
         </div>
       </div>

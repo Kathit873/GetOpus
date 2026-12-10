@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MARQUEE_PHRASES, SITE_CONFIG } from "@/config/site";
 import { Reveal } from "@/components/Reveal";
+import { DrawRule, WordReveal } from "@/components/MotionPrimitives";
 
 export function IntroMarqueeSection() {
   const repeatedPhrases = [
@@ -12,24 +13,25 @@ export function IntroMarqueeSection() {
   ];
 
   return (
-    <section className="on-light relative overflow-hidden border-t border-[#171715]/15 bg-[#EFE5D6] pt-24 pb-20 text-[#171715] lg:pt-28 lg:pb-24">
+    <section className="on-light relative overflow-hidden border-t border-[var(--rule-light)] bg-[var(--bg-cream)] pt-24 pb-20 text-[var(--ink-dark)] transition-colors duration-300 lg:pt-28 lg:pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#AD4A3B]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-terracotta)]">
                 About GetOpus
               </p>
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.08] tracking-tight text-[#171715] sm:text-4xl lg:text-[3.1rem]">
-                Getting creative work done shouldn&apos;t be{" "}
-                <span className="font-semibold italic text-[#AD4A3B]">
-                  complicated.
-                </span>
+              <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.08] tracking-tight text-[var(--ink-dark)] sm:text-4xl lg:text-[3.1rem]">
+                <WordReveal
+                  text="Getting creative work done shouldn't be complicated."
+                  highlightWords={["complicated."]}
+                  highlightClassName="font-semibold italic text-[var(--accent-terracotta)]"
+                />
               </h2>
             </div>
 
             <div className="lg:col-span-6">
-              <p className="text-base leading-relaxed text-[#5C574F] sm:text-lg">
+              <p className="text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
                 Businesses often spend hours searching for video editors and
                 designers, managing scattered chats, and chasing deadlines.
                 GetOpus replaces that friction with one managed creative partner—
@@ -38,7 +40,7 @@ export function IntroMarqueeSection() {
               <div className="mt-6">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 border-b border-[#171715]/35 pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#171715] transition-colors hover:border-[#AD4A3B] hover:text-[#AD4A3B]"
+                  className="editorial-link gap-2 pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ink-dark)] transition-colors hover:text-[var(--accent-terracotta)]"
                 >
                   <span>Read Our Story &amp; Model</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -47,12 +49,14 @@ export function IntroMarqueeSection() {
             </div>
           </div>
         </Reveal>
+
+        <DrawRule tone="light" className="mt-14" />
       </div>
 
       {/* Tactile Hairline Editorial Marquee */}
-      <div className="marquee-wrapper relative mt-16 border-y border-[#171715]/18 bg-[#E4D7C3]/75 py-5">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#EFE5D6] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#EFE5D6] to-transparent" />
+      <div className="marquee-wrapper relative mt-8 border-b border-[var(--rule-light)] bg-[var(--bg-cream-deep)]/75 py-5">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[var(--bg-cream)] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[var(--bg-cream)] to-transparent" />
 
         <div className="animate-opus-marquee items-center">
           {repeatedPhrases.map((phrase, idx) => (
@@ -62,12 +66,15 @@ export function IntroMarqueeSection() {
             >
               <span
                 className={`font-[family-name:var(--font-display)] text-xl font-bold tracking-[0.08em] sm:text-3xl ${
-                  idx % 2 === 0 ? "text-[#171715]" : "text-[#5C574F]"
+                  idx % 2 === 0 ? "text-[var(--ink-dark)]" : "text-[var(--ink-muted)]"
                 }`}
               >
                 {phrase}
               </span>
-              <span aria-hidden="true" className="text-sm text-[#AD4A3B]">
+              <span
+                aria-hidden="true"
+                className="text-sm font-bold text-[var(--accent-terracotta)]"
+              >
                 /
               </span>
             </div>

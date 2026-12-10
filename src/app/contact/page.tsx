@@ -4,6 +4,7 @@ import { Globe, Mail, MessageSquare } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Reveal } from "@/components/Reveal";
+import { WordReveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -20,10 +21,11 @@ function ChannelIcon({ id }: { id: string }) {
           height="15"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#E2B842"
+          stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
+          className="text-[var(--accent-gold)]"
           aria-hidden="true"
         >
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -32,32 +34,33 @@ function ChannelIcon({ id }: { id: string }) {
         </svg>
       );
     case "website":
-      return <Globe className="h-4 w-4 text-[#E2B842]" />;
+      return <Globe className="h-4 w-4 text-[var(--accent-gold)]" />;
     case "whatsapp":
-      return <MessageSquare className="h-4 w-4 text-[#E2B842]" />;
+      return <MessageSquare className="h-4 w-4 text-[var(--accent-gold)]" />;
     default:
-      return <Mail className="h-4 w-4 text-[#E2B842]" />;
+      return <Mail className="h-4 w-4 text-[var(--accent-gold)]" />;
   }
 }
 
 export default function ContactPage() {
   return (
-    <div className="on-dark relative overflow-hidden bg-[#0D0C14] pt-32 pb-24 lg:pt-40 lg:pb-32">
+    <div className="on-dark relative overflow-hidden bg-[var(--bg-obsidian)] pt-32 pb-24 transition-colors duration-300 lg:pt-40 lg:pb-32">
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left Editorial Column & Channels */}
           <div className="lg:col-span-5">
-            <div className="animate-page-enter">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2B842]">
+            <div>
+              <p className="animate-page-enter text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
                 Project Enquiry
               </p>
-              <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.06] tracking-tight text-[#F5F1E8] sm:text-5xl">
-                Have a project{" "}
-                <span className="block font-semibold italic text-[#E2B842]">
-                  in mind?
-                </span>
+              <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.06] tracking-tight text-[var(--text-light)] sm:text-5xl">
+                <WordReveal
+                  text="Have a project in mind?"
+                  highlightWords={["in", "mind?"]}
+                  highlightClassName="font-semibold italic text-[var(--accent-gold)]"
+                />
               </h1>
-              <p className="mt-6 text-base leading-relaxed text-[#A8A399]">
+              <p className="mt-6 text-base leading-relaxed text-[var(--text-light-muted)]">
                 Looking for someone to handle your video editing or design
                 requirements? Tell us what you need, and let&apos;s see how
                 GetOpus can help. Let&apos;s get your creative work started.
@@ -65,22 +68,25 @@ export default function ContactPage() {
             </div>
 
             <Reveal delay={100}>
-              <div className="mt-10 border border-[#F5F1E8]/14 bg-[#15141F] p-6">
-                <div className="flex items-center justify-between border-b border-[#F5F1E8]/12 pb-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
+              <div className="mt-10 border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)] p-6">
+                <div className="flex items-center justify-between border-b border-[var(--rule-dark)] pb-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
                     Reference &amp; Contact Channels
                   </p>
-                  <span className="text-[11px] font-medium text-[#A8A399]">
+                  <span className="text-[11px] font-medium text-[var(--text-light-muted)]">
                     {SITE_CONFIG.domain}
                   </span>
                 </div>
 
-                <div className="mt-4 divide-y divide-[#F5F1E8]/10">
+                <div className="mt-4 divide-y divide-[var(--rule-dark)]">
                   {SITE_CONFIG.contactChannels.map((channel) => (
-                    <div key={channel.id} className="py-3.5">
+                    <div
+                      key={channel.id}
+                      className="group py-3.5 transition-transform duration-200 hover:translate-x-1"
+                    >
                       <div className="flex items-center gap-2.5">
                         <ChannelIcon id={channel.id} />
-                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8]">
+                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-light)]">
                           {channel.label}
                         </span>
                       </div>
@@ -90,16 +96,16 @@ export default function ContactPage() {
                           href={channel.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-1.5 block text-sm font-medium text-[#E2B842] hover:underline"
+                          className="editorial-link mt-1.5 text-sm font-medium text-[var(--accent-gold)]"
                         >
                           {channel.value}
                         </a>
                       ) : (
-                        <p className="mt-1.5 text-xs text-[#A8A399]">
+                        <p className="mt-1.5 text-xs text-[var(--text-light-muted)]">
                           {channel.value}
                         </p>
                       )}
-                      <p className="mt-0.5 text-[11px] text-[#A8A399]/75">
+                      <p className="mt-0.5 text-[11px] text-[var(--text-light-muted)]/75">
                         {channel.displayNote}
                       </p>
                     </div>
@@ -114,7 +120,7 @@ export default function ContactPage() {
             <Reveal delay={80}>
               <Suspense
                 fallback={
-                  <div className="h-[680px] animate-pulse border border-[#F5F1E8]/15 bg-[#15141F]" />
+                  <div className="h-[680px] animate-pulse border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)]" />
                 }
               >
                 <ContactForm />
