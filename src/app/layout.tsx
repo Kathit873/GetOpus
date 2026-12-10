@@ -54,11 +54,11 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${poppins.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-[#0B0A1F] text-[#F7F7FF] antialiased">
+      <body className="flex min-h-full flex-col bg-[#0D0C14] text-[#F5F1E8] antialiased">
         <StudioCursor />
         <a
           href="#main"
-          className="sr-only rounded-full bg-[#5146E5] px-5 py-2.5 text-sm font-semibold text-[#F7F7FF] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
+          className="sr-only bg-[#E2B842] px-5 py-2.5 text-sm font-semibold text-[#171715] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
         >
           Skip to content
         </a>

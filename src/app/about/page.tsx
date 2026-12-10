@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Check,
-  Compass,
-  Eye,
-  Search,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, Check, Search, X } from "lucide-react";
 import { SITE_CONFIG, TARGET_CUSTOMERS } from "@/config/site";
 import { ParallaxLayer, Reveal } from "@/components/Reveal";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
@@ -33,26 +26,21 @@ const WHAT_WE_ARE_NOT = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#0B0A1F]">
-      {/* Editorial Hero */}
-      <section className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/3 top-16 h-96 w-[560px] -translate-x-1/2 rounded-full bg-[#191747]/55 blur-[160px]"
-        />
-
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+    <div className="bg-[#0D0C14]">
+      {/* Editorial Hero (Dark Obsidian) */}
+      <section className="on-dark relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="animate-page-enter max-w-4xl">
-            <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#786BFF]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2B842]">
               About GetOpus
             </p>
-            <h1 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.04] tracking-tight text-[#F7F7FF] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.06] tracking-tight text-[#F5F1E8] sm:text-5xl lg:text-6xl">
               Getting creative work done shouldn&apos;t be{" "}
-              <span className="font-[family-name:var(--font-serif-accent)] font-normal italic text-[#786BFF]">
+              <span className="font-semibold italic text-[#E2B842]">
                 complicated.
               </span>
             </h1>
-            <p className="mt-7 max-w-3xl text-base leading-relaxed text-[#A6A5C4] sm:text-lg">
+            <p className="mt-7 max-w-3xl text-base leading-relaxed text-[#A8A399] sm:text-lg">
               Businesses often spend time finding video editors, designers and
               other creative professionals, managing communication and making sure
               everything is delivered on time. GetOpus makes this easier. We help
@@ -60,36 +48,35 @@ export default function AboutPage() {
               finding the right professionals and managing the entire process.
               From understanding your requirements to coordinating the work and
               delivering the final output, we take care of it.{" "}
-              <span className="font-medium text-[#F7F7FF]">
+              <span className="font-medium text-[#F5F1E8]">
                 You tell us what you need. We take care of the rest.
               </span>
             </p>
           </div>
 
-          {/* Studio Visual */}
-          <ParallaxLayer speed={-0.03} className="mt-14">
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#786BFF]/25 bg-[#11102B] p-3 shadow-[0_32px_90px_rgba(4,3,18,0.85)]">
-              <div className="relative aspect-[16/8] overflow-hidden rounded-[1.4rem]">
+          <ParallaxLayer speed={-0.025} className="mt-14">
+            <div className="border border-[#F5F1E8]/15 bg-[#15141F] p-2.5">
+              <div className="relative aspect-[16/8] overflow-hidden">
                 <Image
-                  src="/images/about-studio.jpg"
-                  alt="GetOpus dark indigo post-production and creative management workspace"
+                  src="/images/hero-studio.jpg"
+                  alt="GetOpus creative direction desk and studio space"
                   fill
                   priority
                   sizes="(max-width: 1280px) 100vw, 1200px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0A1F]/80 via-transparent to-[#0B0A1F]/25" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0C14]/85 via-transparent to-[#0D0C14]/25" />
                 <div className="absolute inset-x-6 bottom-6 flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.18em] text-[#786BFF]">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
                       {SITE_CONFIG.tagline}
                     </p>
-                    <p className="mt-1 text-base font-semibold text-[#F7F7FF] sm:text-lg">
+                    <p className="mt-1 font-[family-name:var(--font-display)] text-base font-semibold text-[#F5F1E8] sm:text-lg">
                       {SITE_CONFIG.corePromise}
                     </p>
                   </div>
-                  <span className="rounded-full border border-[#786BFF]/35 bg-[#0B0A1F]/75 px-4 py-1.5 font-[family-name:var(--font-mono)] text-xs text-[#A6A5C4] backdrop-blur-md">
-                    BRIEF • MATCH • QA • DELIVER
+                  <span className="border border-[#F5F1E8]/20 bg-[#0D0C14]/80 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#A8A399]">
+                    Brief • Match • QA • Deliver
                   </span>
                 </div>
               </div>
@@ -98,41 +85,41 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission, Vision & Brand Story */}
-      <section className="border-t border-[#786BFF]/12 bg-[#11102B] py-24 lg:py-32">
+      {/* Brand Story, Mission & Vision (Warm Sidewalk Cream Paper) */}
+      <section className="on-light border-t border-[#171715]/14 bg-[#EFE5D6] py-24 text-[#171715] lg:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid gap-6 lg:grid-cols-12">
-            {/* Brand Story (Magnifying Loupe & Opus) */}
+            {/* Brand Story */}
             <Reveal className="lg:col-span-12">
-              <article className="relative overflow-hidden rounded-3xl border border-[#786BFF]/25 bg-gradient-to-br from-[#191747]/70 via-[#0B0A1F] to-[#0B0A1F] p-8 sm:p-10">
+              <article className="border border-[#171715]/18 bg-[#E4D7C3]/75 p-8 sm:p-10">
                 <div className="grid items-center gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-8">
-                    <div className="inline-flex items-center gap-2.5 rounded-full border border-[#786BFF]/30 bg-[#191747]/80 px-3.5 py-1">
-                      <Search className="h-3.5 w-3.5 text-[#786BFF]" />
-                      <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.18em] text-[#A6A5C4]">
+                    <div className="inline-flex items-center gap-2 border border-[#171715]/20 px-3 py-1">
+                      <Search className="h-3.5 w-3.5 text-[#AD4A3B]" />
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5C574F]">
                         Brand Story
                       </span>
                     </div>
-                    <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-bold text-[#F7F7FF] sm:text-3xl">
+                    <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-bold text-[#171715] sm:text-3xl">
                       Craft inspected at diamond-level{" "}
-                      <span className="font-[family-name:var(--font-serif-accent)] font-normal italic text-[#786BFF]">
+                      <span className="font-semibold italic text-[#AD4A3B]">
                         precision.
                       </span>
                     </h2>
-                    <p className="mt-4 text-sm leading-relaxed text-[#A6A5C4] sm:text-base">
+                    <p className="mt-4 text-sm leading-relaxed text-[#5C574F] sm:text-base">
                       {SITE_CONFIG.brandStory}
                     </p>
                   </div>
 
                   <div className="flex justify-start lg:col-span-4 lg:justify-end">
-                    <div className="rounded-2xl border border-[#786BFF]/25 bg-[#11102B]/90 p-6 text-left">
-                      <p className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.18em] text-[#786BFF]">
+                    <div className="border border-[#171715]/20 bg-[#EFE5D6] p-6 text-left">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#AD4A3B]">
                         Latin Root
                       </p>
-                      <p className="mt-1 font-[family-name:var(--font-serif-accent)] text-4xl italic text-[#F7F7FF]">
+                      <p className="mt-1 font-[family-name:var(--font-display)] text-4xl font-bold italic text-[#171715]">
                         Opus
                       </p>
-                      <p className="mt-2 text-xs leading-relaxed text-[#A6A5C4]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#5C574F]">
                         &ldquo;A work or piece of art&rdquo; — evaluated through
                         detail, care, and lasting craft.
                       </p>
@@ -144,17 +131,15 @@ export default function AboutPage() {
 
             {/* Mission */}
             <Reveal delay={70} className="lg:col-span-6">
-              <article className="flex h-full flex-col justify-between rounded-3xl border border-[#786BFF]/18 bg-[#0B0A1F]/85 p-8">
+              <article className="flex h-full flex-col justify-between border border-[#171715]/18 bg-[#EFE5D6] p-8">
                 <div>
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#786BFF]/30 bg-[#191747] text-[#786BFF]">
-                      <Compass className="h-5 w-5" />
-                    </span>
-                    <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[#F7F7FF]">
-                      Our Mission
-                    </h2>
-                  </div>
-                  <p className="mt-5 text-base leading-relaxed text-[#F7F7FF]/90 sm:text-lg">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#AD4A3B]">
+                    01 / Mission
+                  </p>
+                  <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-[#171715]">
+                    Our Mission
+                  </h2>
+                  <p className="mt-4 text-base leading-relaxed text-[#5C574F] sm:text-lg">
                     &ldquo;{SITE_CONFIG.mission}&rdquo;
                   </p>
                 </div>
@@ -163,17 +148,15 @@ export default function AboutPage() {
 
             {/* Vision */}
             <Reveal delay={140} className="lg:col-span-6">
-              <article className="flex h-full flex-col justify-between rounded-3xl border border-[#786BFF]/18 bg-[#0B0A1F]/85 p-8">
+              <article className="flex h-full flex-col justify-between border border-[#171715]/18 bg-[#EFE5D6] p-8">
                 <div>
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#786BFF]/30 bg-[#191747] text-[#786BFF]">
-                      <Eye className="h-5 w-5" />
-                    </span>
-                    <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[#F7F7FF]">
-                      Our Vision
-                    </h2>
-                  </div>
-                  <p className="mt-5 text-base leading-relaxed text-[#F7F7FF]/90 sm:text-lg">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#AD4A3B]">
+                    02 / Vision
+                  </p>
+                  <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-[#171715]">
+                    Our Vision
+                  </h2>
+                  <p className="mt-4 text-base leading-relaxed text-[#5C574F] sm:text-lg">
                     &ldquo;{SITE_CONFIG.vision}&rdquo;
                   </p>
                 </div>
@@ -183,25 +166,25 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* What GetOpus Is / Is Not + Target Partners */}
-      <section className="border-t border-[#786BFF]/12 bg-[#0B0A1F] py-24 lg:py-32">
+      {/* What GetOpus Is / Is Not + Target Partners (Dark Obsidian) */}
+      <section className="on-dark border-t border-[#F5F1E8]/12 bg-[#0D0C14] py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
-            <div className="flex flex-col justify-between gap-6 border-b border-[#786BFF]/15 pb-10 lg:flex-row lg:items-end">
+            <div className="flex flex-col justify-between gap-6 border-b border-[#F5F1E8]/14 pb-10 lg:flex-row lg:items-end">
               <div>
-                <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#786BFF]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2B842]">
                   How We Operate
                 </p>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#F7F7FF] sm:text-4xl">
+                <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#F5F1E8] sm:text-4xl">
                   Managed accountability,{" "}
-                  <span className="font-[family-name:var(--font-serif-accent)] font-normal italic text-[#786BFF]">
+                  <span className="font-semibold italic text-[#E2B842]">
                     never a guessing game.
                   </span>
                 </h2>
               </div>
               <Link
                 href="/contact"
-                className="inline-flex w-fit items-center gap-2 rounded-full border border-[#786BFF]/35 bg-[#191747]/70 px-6 py-3 text-sm font-semibold text-[#F7F7FF] transition-all hover:border-[#786BFF] hover:bg-[#5146E5]"
+                className="cta-wipe inline-flex w-fit items-center gap-2 rounded-[2px] bg-[#E2B842] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#171715] transition-colors [--cta-wipe-bg:#F5F1E8]"
               >
                 <span>Get a Quote</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -211,19 +194,17 @@ export default function AboutPage() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <Reveal delay={60}>
-              <div className="h-full rounded-3xl border border-[#786BFF]/25 bg-[#11102B]/80 p-8">
-                <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.18em] text-[#786BFF]">
+              <div className="h-full border border-[#F5F1E8]/16 bg-[#15141F] p-8">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
                   What GetOpus Is
                 </p>
                 <ul className="mt-6 space-y-4">
                   {WHAT_WE_ARE.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-[#F7F7FF]/90 sm:text-base"
+                      className="flex items-start gap-3 text-sm leading-relaxed text-[#F5F1E8]/90 sm:text-base"
                     >
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#5146E5]/30 text-[#786BFF]">
-                        <Check className="h-3.5 w-3.5" />
-                      </span>
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#E2B842]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -232,19 +213,17 @@ export default function AboutPage() {
             </Reveal>
 
             <Reveal delay={120}>
-              <div className="h-full rounded-3xl border border-[#786BFF]/15 bg-[#11102B]/45 p-8">
-                <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.18em] text-[#A6A5C4]">
+              <div className="h-full border border-[#F5F1E8]/12 bg-[#0D0C14] p-8">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A8A399]">
                   What GetOpus Is Not
                 </p>
                 <ul className="mt-6 space-y-4">
                   {WHAT_WE_ARE_NOT.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-[#A6A5C4] sm:text-base"
+                      className="flex items-start gap-3 text-sm leading-relaxed text-[#A8A399] sm:text-base"
                     >
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#786BFF]/25 bg-[#0B0A1F] text-[#A6A5C4]">
-                        <X className="h-3.5 w-3.5" />
-                      </span>
+                      <X className="mt-1 h-4 w-4 shrink-0 text-[#A8A399]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -253,18 +232,17 @@ export default function AboutPage() {
             </Reveal>
           </div>
 
-          {/* Target Customers */}
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-px border border-[#F5F1E8]/14 bg-[#F5F1E8]/14 sm:grid-cols-2 lg:grid-cols-4">
             {TARGET_CUSTOMERS.map((group, idx) => (
               <Reveal key={group.title} delay={idx * 55}>
-                <div className="h-full rounded-2xl border border-[#786BFF]/15 bg-[#11102B]/65 p-6">
-                  <p className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.18em] text-[#786BFF]">
+                <div className="h-full bg-[#0D0C14] p-6">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
                     {group.label}
                   </p>
-                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-lg font-bold text-[#F7F7FF]">
+                  <h3 className="mt-2 font-[family-name:var(--font-display)] text-lg font-bold text-[#F5F1E8]">
                     {group.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#A6A5C4]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#A8A399]">
                     {group.description}
                   </p>
                 </div>

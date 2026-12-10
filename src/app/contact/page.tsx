@@ -16,11 +16,11 @@ function ChannelIcon({ id }: { id: string }) {
     case "instagram":
       return (
         <svg
-          width="16"
-          height="16"
+          width="15"
+          height="15"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#786BFF"
+          stroke="#E2B842"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -32,63 +32,55 @@ function ChannelIcon({ id }: { id: string }) {
         </svg>
       );
     case "website":
-      return <Globe className="h-4 w-4 text-[#786BFF]" />;
+      return <Globe className="h-4 w-4 text-[#E2B842]" />;
     case "whatsapp":
-      return <MessageSquare className="h-4 w-4 text-[#786BFF]" />;
+      return <MessageSquare className="h-4 w-4 text-[#E2B842]" />;
     default:
-      return <Mail className="h-4 w-4 text-[#786BFF]" />;
+      return <Mail className="h-4 w-4 text-[#E2B842]" />;
   }
 }
 
 export default function ContactPage() {
   return (
-    <div className="relative overflow-hidden bg-[#0B0A1F] pt-32 pb-24 lg:pt-40 lg:pb-32">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-20 h-[440px] w-[540px] rounded-full bg-[#191747]/50 blur-[160px]"
-      />
-
+    <div className="on-dark relative overflow-hidden bg-[#0D0C14] pt-32 pb-24 lg:pt-40 lg:pb-32">
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left Editorial Column & Channels */}
           <div className="lg:col-span-5">
             <div className="animate-page-enter">
-              <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#786BFF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2B842]">
                 Project Enquiry
               </p>
-              <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.06] tracking-tight text-[#F7F7FF] sm:text-5xl">
+              <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.06] tracking-tight text-[#F5F1E8] sm:text-5xl">
                 Have a project{" "}
-                <span className="block font-[family-name:var(--font-serif-accent)] font-normal italic text-[#786BFF]">
+                <span className="block font-semibold italic text-[#E2B842]">
                   in mind?
                 </span>
               </h1>
-              <p className="mt-6 text-base leading-relaxed text-[#A6A5C4]">
+              <p className="mt-6 text-base leading-relaxed text-[#A8A399]">
                 Looking for someone to handle your video editing or design
                 requirements? Tell us what you need, and let&apos;s see how
                 GetOpus can help. Let&apos;s get your creative work started.
               </p>
             </div>
 
-            <Reveal delay={120}>
-              <div className="mt-10 rounded-3xl border border-[#786BFF]/18 bg-[#11102B]/90 p-6">
-                <div className="flex items-center justify-between border-b border-[#786BFF]/12 pb-3">
-                  <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.18em] text-[#786BFF]">
+            <Reveal delay={100}>
+              <div className="mt-10 border border-[#F5F1E8]/14 bg-[#15141F] p-6">
+                <div className="flex items-center justify-between border-b border-[#F5F1E8]/12 pb-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
                     Reference &amp; Contact Channels
                   </p>
-                  <span className="rounded-full border border-[#786BFF]/25 bg-[#191747] px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[10px] text-[#A6A5C4]">
+                  <span className="text-[11px] font-medium text-[#A8A399]">
                     {SITE_CONFIG.domain}
                   </span>
                 </div>
 
-                <div className="mt-4 space-y-3">
+                <div className="mt-4 divide-y divide-[#F5F1E8]/10">
                   {SITE_CONFIG.contactChannels.map((channel) => (
-                    <div
-                      key={channel.id}
-                      className="rounded-2xl border border-[#786BFF]/12 bg-[#0B0A1F]/80 p-4"
-                    >
+                    <div key={channel.id} className="py-3.5">
                       <div className="flex items-center gap-2.5">
                         <ChannelIcon id={channel.id} />
-                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F7F7FF]">
+                        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8]">
                           {channel.label}
                         </span>
                       </div>
@@ -98,16 +90,16 @@ export default function ContactPage() {
                           href={channel.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-2 block text-sm font-medium text-[#786BFF] hover:underline"
+                          className="mt-1.5 block text-sm font-medium text-[#E2B842] hover:underline"
                         >
                           {channel.value}
                         </a>
                       ) : (
-                        <p className="mt-2 font-[family-name:var(--font-mono)] text-xs text-[#A6A5C4]">
+                        <p className="mt-1.5 text-xs text-[#A8A399]">
                           {channel.value}
                         </p>
                       )}
-                      <p className="mt-1 text-[11px] text-[#A6A5C4]/70">
+                      <p className="mt-0.5 text-[11px] text-[#A8A399]/75">
                         {channel.displayNote}
                       </p>
                     </div>
@@ -117,12 +109,12 @@ export default function ContactPage() {
             </Reveal>
           </div>
 
-          {/* Right Form Column */}
+          {/* Right Form Column (Tactile Cream Paper Sheet) */}
           <div className="lg:col-span-7">
             <Reveal delay={80}>
               <Suspense
                 fallback={
-                  <div className="h-[680px] animate-pulse rounded-3xl border border-[#786BFF]/15 bg-[#11102B]" />
+                  <div className="h-[680px] animate-pulse border border-[#F5F1E8]/15 bg-[#15141F]" />
                 }
               >
                 <ContactForm />

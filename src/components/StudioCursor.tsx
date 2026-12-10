@@ -124,7 +124,7 @@ export function StudioCursor() {
     const onMouseUp = () => setPressed(false);
 
     const tick = () => {
-      const lerp = 0.2;
+      const lerp = 0.22;
       ringPos.current.x += (targetPos.current.x - ringPos.current.x) * lerp;
       ringPos.current.y += (targetPos.current.y - ringPos.current.y) * lerp;
 
@@ -162,52 +162,48 @@ export function StudioCursor() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[9999] transition-opacity duration-200 ${
+      className={`pointer-events-none fixed inset-0 z-[9999] mix-blend-difference transition-opacity duration-200 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      {/* Trailing Minimalist Editorial Ring */}
+      {/* Trailing Difference Ring — adapts cleanly across dark obsidian & warm cream */}
       <div
         ref={ringRef}
         className="fixed left-0 top-0 -translate-x-1/2 -translate-y-1/2 will-change-transform"
       >
         <div
-          className={`flex items-center justify-center transition-all duration-200 ease-out ${
+          className={`flex items-center justify-center rounded-full border border-white transition-all duration-200 ease-out ${
             isPreview
-              ? "h-8 w-20 rounded-full border border-[#F7F7FF]/25 bg-[#F7F7FF] text-[#0B0A1F] shadow-lg"
+              ? "h-10 w-20 bg-white text-black"
               : isInteractive
-              ? "h-11 w-11 rounded-full border border-[#786BFF]/60 bg-[#5146E5]/10 backdrop-blur-[2px]"
+              ? "h-11 w-11 bg-white/15"
               : isText
-              ? "h-9 w-9 rounded-full border border-[#F7F7FF]/25 bg-[#F7F7FF]/[0.03]"
+              ? "h-9 w-9 border-white/55 bg-transparent"
               : isInput
-              ? "h-6 w-6 rounded-full border border-[#F7F7FF]/20 bg-transparent"
-              : "h-8 w-8 rounded-full border border-[#F7F7FF]/25 bg-transparent"
-          } ${pressed ? "scale-85" : "scale-100"}`}
+              ? "h-5 w-5 border-white/40 bg-transparent"
+              : "h-7 w-7 border-white/50 bg-transparent"
+          } ${pressed ? "scale-75" : "scale-100"}`}
         >
           {isPreview && (
-            <span className="text-[10px] font-semibold tracking-[0.14em] text-[#0B0A1F]">
+            <span className="text-[10px] font-semibold tracking-[0.14em] text-black">
               {previewLabel}
             </span>
           )}
         </div>
       </div>
 
-      {/* Crisp Center Dot */}
+      {/* Instant Center Precision Core */}
       <div
         ref={dotRef}
         className="fixed left-0 top-0 -translate-x-1/2 -translate-y-1/2 will-change-transform"
       >
         <div
-          className={`transition-all duration-150 ${
+          className={`bg-white transition-all duration-150 ${
             isPreview
               ? "h-0 w-0 opacity-0"
               : isInput
-              ? "h-4 w-[1.5px] rounded-full bg-[#F7F7FF]"
-              : isInteractive
-              ? "h-1.5 w-1.5 rounded-full bg-[#F7F7FF]"
-              : isText
-              ? "h-1.5 w-1.5 rounded-full bg-[#786BFF]"
-              : "h-1.5 w-1.5 rounded-full bg-[#F7F7FF]"
+              ? "h-4 w-[1.5px]"
+              : "h-1.5 w-1.5 rounded-full"
           } ${pressed ? "scale-125" : "scale-100"}`}
         />
       </div>

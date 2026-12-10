@@ -17,38 +17,33 @@ export function FinalCtaSection({
   ctaLabel = "Get a Quote",
 }: FinalCtaSectionProps) {
   return (
-    <section className="relative overflow-hidden border-t border-[#786BFF]/15 bg-[#11102B] py-24 lg:py-32">
+    <section className="on-dark relative border-t border-[#F5F1E8]/12 bg-[#0D0C14] py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal variant="scale">
-          <div className="relative overflow-hidden rounded-[2rem] border border-[#F7F7FF]/[0.1] bg-gradient-to-b from-[#191747]/80 via-[#11102B] to-[#0B0A1F] px-8 py-16 text-center sm:px-14 sm:py-24">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[520px] -translate-x-1/2 rounded-full bg-[#5146E5]/15 blur-[130px]"
-            />
-
-            <div className="relative z-10 mx-auto max-w-3xl">
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#786BFF]">
+          <div className="border border-[#F5F1E8]/16 bg-[#15141F] px-8 py-16 text-center sm:px-14 sm:py-24">
+            <div className="mx-auto max-w-3xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E2B842]">
                 Start Your Brief
               </p>
 
-              <h2 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-tight text-[#F7F7FF] sm:text-5xl lg:text-6xl">
+              <h2 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-tight text-[#F5F1E8] sm:text-5xl lg:text-6xl">
                 {headline}{" "}
-                <span className="block font-[family-name:var(--font-serif-accent)] font-semibold italic text-[#786BFF]">
+                <span className="block font-semibold italic text-[#E2B842]">
                   {accentWord}
                 </span>
               </h2>
 
-              <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#A6A5C4] sm:text-lg">
+              <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#A8A399] sm:text-lg">
                 {description}
               </p>
 
               <div className="mt-10 flex justify-center">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-3 rounded-full border border-[#786BFF]/35 bg-[#5146E5] px-8 py-4 text-base font-medium text-[#F7F7FF] transition-all duration-300 hover:bg-[#5E53F0]"
+                  className="cta-wipe inline-flex items-center gap-3 rounded-[2px] bg-[#E2B842] px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#171715] transition-colors duration-300 [--cta-wipe-bg:#F5F1E8]"
                 >
                   <span>{ctaLabel}</span>
-                  <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>

@@ -12,38 +12,33 @@ export function IntroMarqueeSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden border-t border-[#786BFF]/12 bg-[#11102B] pt-24 pb-20 lg:pt-28 lg:pb-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[#5146E5]/10 blur-[120px]"
-      />
-
+    <section className="on-light relative overflow-hidden border-t border-[#171715]/15 bg-[#EFE5D6] pt-24 pb-20 text-[#171715] lg:pt-28 lg:pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#786BFF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#AD4A3B]">
                 About GetOpus
               </p>
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.08] tracking-tight text-[#F7F7FF] sm:text-4xl lg:text-[3.1rem]">
+              <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.08] tracking-tight text-[#171715] sm:text-4xl lg:text-[3.1rem]">
                 Getting creative work done shouldn&apos;t be{" "}
-                <span className="font-[family-name:var(--font-serif-accent)] font-normal italic text-[#786BFF]">
+                <span className="font-semibold italic text-[#AD4A3B]">
                   complicated.
                 </span>
               </h2>
             </div>
 
             <div className="lg:col-span-6">
-              <p className="text-base leading-relaxed text-[#A6A5C4] sm:text-lg">
+              <p className="text-base leading-relaxed text-[#5C574F] sm:text-lg">
                 Businesses often spend hours searching for video editors and
                 designers, managing scattered chats, and chasing deadlines.
                 GetOpus replaces that friction with one managed creative partner—
                 {SITE_CONFIG.corePromise.toLowerCase()}
               </p>
-              <div className="mt-5">
+              <div className="mt-6">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#786BFF] transition-colors hover:text-[#F7F7FF]"
+                  className="inline-flex items-center gap-2 border-b border-[#171715]/35 pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#171715] transition-colors hover:border-[#AD4A3B] hover:text-[#AD4A3B]"
                 >
                   <span>Read Our Story &amp; Model</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -54,10 +49,10 @@ export function IntroMarqueeSection() {
         </Reveal>
       </div>
 
-      {/* Horizontal Scrolling Marquee */}
-      <div className="marquee-wrapper relative mt-16 border-y border-[#786BFF]/15 bg-[#0B0A1F]/70 py-6">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#11102B] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#11102B] to-transparent" />
+      {/* Tactile Hairline Editorial Marquee */}
+      <div className="marquee-wrapper relative mt-16 border-y border-[#171715]/18 bg-[#E4D7C3]/75 py-5">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#EFE5D6] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#EFE5D6] to-transparent" />
 
         <div className="animate-opus-marquee items-center">
           {repeatedPhrases.map((phrase, idx) => (
@@ -66,18 +61,15 @@ export function IntroMarqueeSection() {
               className="flex items-center gap-8 px-4 sm:gap-12 sm:px-6"
             >
               <span
-                className={`font-[family-name:var(--font-display)] text-2xl font-bold tracking-[0.08em] sm:text-4xl ${
-                  idx % 2 === 0
-                    ? "text-[#F7F7FF]"
-                    : "text-transparent [-webkit-text-stroke:1px_rgba(166,165,196,0.5)]"
+                className={`font-[family-name:var(--font-display)] text-xl font-bold tracking-[0.08em] sm:text-3xl ${
+                  idx % 2 === 0 ? "text-[#171715]" : "text-[#5C574F]"
                 }`}
               >
                 {phrase}
               </span>
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#786BFF]"
-              />
+              <span aria-hidden="true" className="text-sm text-[#AD4A3B]">
+                /
+              </span>
             </div>
           ))}
         </div>

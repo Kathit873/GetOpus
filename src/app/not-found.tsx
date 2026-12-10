@@ -1,44 +1,35 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Film } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-[#0B0A1F] px-6 pt-28 pb-20">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#191747]/55 blur-[160px]"
-      />
+    <section className="on-dark relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-[#0D0C14] px-6 pt-28 pb-20">
+      <div className="relative z-10 mx-auto max-w-2xl border border-[#F5F1E8]/14 bg-[#15141F] p-10 text-center sm:p-14">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2B842]">
+          Error 404 • Page Not Found
+        </p>
 
-      <div className="relative z-10 mx-auto max-w-2xl text-center">
-        <div className="mx-auto inline-flex items-center gap-2.5 rounded-full border border-[#786BFF]/30 bg-[#191747]/70 px-4 py-1.5 backdrop-blur-md">
-          <Film className="h-3.5 w-3.5 text-[#786BFF]" />
-          <span className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#A6A5C4]">
-            Timecode Missing • Error 404
-          </span>
-        </div>
-
-        <p className="mt-8 font-[family-name:var(--font-display)] text-7xl font-bold tracking-tight text-transparent [-webkit-text-stroke:1.5px_rgba(120,107,255,0.75)] sm:text-8xl">
+        <p className="mt-6 font-[family-name:var(--font-display)] text-7xl font-bold tracking-tight text-[#F5F1E8] sm:text-8xl">
           404
         </p>
 
-        <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#F7F7FF] sm:text-4xl">
+        <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#F5F1E8] sm:text-4xl">
           This frame didn&apos;t make the{" "}
-          <span className="font-[family-name:var(--font-serif-accent)] font-normal italic text-[#786BFF]">
+          <span className="font-semibold italic text-[#E2B842]">
             final cut.
           </span>
         </h1>
 
-        <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-[#A6A5C4] sm:text-base">
+        <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-[#A8A399] sm:text-base">
           The page you&apos;re looking for may have moved, been archived, or
-          never existed on this timeline. Let&apos;s bring you back to the main
-          stage.
+          never existed. Let&apos;s bring you back to the main site.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-[#786BFF]/35 bg-[#5146E5] px-7 py-3.5 text-sm font-medium text-[#F7F7FF] transition-all hover:bg-[#5E53F0]"
+            className="cta-wipe inline-flex items-center gap-2 rounded-[2px] bg-[#E2B842] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#171715] transition-colors [--cta-wipe-bg:#F5F1E8]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Home</span>
@@ -46,10 +37,10 @@ export default function NotFound() {
 
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full border border-[#786BFF]/30 bg-[#11102B] px-6 py-3.5 text-sm font-medium text-[#F7F7FF] transition-colors hover:border-[#786BFF]/70 hover:bg-[#191747]"
+            className="inline-flex items-center gap-2 border border-[#F5F1E8]/25 bg-transparent px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8] transition-colors hover:border-[#E2B842] hover:text-[#E2B842]"
           >
             <span>Get a Quote</span>
-            <ArrowUpRight className="h-4 w-4 text-[#786BFF]" />
+            <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
