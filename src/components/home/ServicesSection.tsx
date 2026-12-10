@@ -3,9 +3,17 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { SERVICES } from "@/config/site";
+import { SERVICES, type ServiceItem } from "@/config/site";
 import { Reveal } from "@/components/Reveal";
 import { DrawRule, WordReveal } from "@/components/MotionPrimitives";
+
+const PEEKABOO_TAGS: Record<ServiceItem["id"], { ratio: string; note: string }> = {
+  "youtube-editing": { ratio: "16:9", note: "Cuts • Grade • Audio" },
+  "instagram-reels": { ratio: "9:16", note: "Hooks • Captions • SFX" },
+  "carousel-posts": { ratio: "4:5", note: "Multi-Slide Storytelling" },
+  "instagram-stories": { ratio: "9:16", note: "Launch & Offer Frames" },
+  "static-posts": { ratio: "1:1", note: "Crisp Brand Graphics" },
+};
 
 export function ServicesSection() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -39,10 +47,14 @@ export function ServicesSection() {
 
         <DrawRule />
 
-        {/* Architectural Numbered Editorial Ledger with Left-to-Right Hover Sweep */}
+        {/* Architectural Numbered Editorial Ledger with Peekaboo Format Cards */}
         <div className="divide-y divide-[var(--rule-dark)] border-b border-[var(--rule-dark)]">
           {SERVICES.map((service, index) => {
             const isHovered = hoveredId === service.id;
+            const peek = PEEKABOO_TAGS[service.id] ?? {
+              ratio: "HQ",
+              note: "Managed Delivery",
+            };
             return (
               <Reveal key={service.id} delay={index * 55}>
                 <article
@@ -77,8 +89,8 @@ export function ServicesSection() {
                     </div>
                   </div>
 
-                  {/* Description & Interactive Deliverables */}
-                  <div className="lg:col-span-6">
+                  {/* Description & Deliverables */}
+                  <div className="lg:col-span-5">
                     <p className="text-sm leading-relaxed text-[var(--text-light-muted)] sm:text-base">
                       {service.description}
                     </p>
@@ -94,11 +106,28 @@ export function ServicesSection() {
                     </div>
                   </div>
 
-                  {/* Action */}
-                  <div className="flex items-center lg:col-span-2 lg:justify-end">
+                  {/* Peekaboo Mini Format Card + Action */}
+                  <div className="relative flex items-center justify-between gap-4 lg:col-span-3 lg:justify-end">
+                    {/* Peekaboo Paper Tag that pops up on row hover */}
+                    <div
+                      aria-hidden="true"
+                      className={`hidden border border-[#171715]/25 bg-[var(--bg-cream)] px-3 py-2 text-[var(--ink-dark)] shadow-[4px_4px_0px_var(--accent-gold)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] xl:block ${
+                        isHovered
+                          ? "translate-y-0 -rotate-2 opacity-100"
+                          : "pointer-events-none translate-y-6 rotate-3 opacity-0"
+                      }`}
+                    >
+                      <span className="block text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
+                        Format {peek.ratio}
+                      </span>
+                      <span className="block text-[11px] font-semibold">
+                        {peek.note}
+                      </span>
+                    </div>
+
                     <Link
                       href={`/contact?service=${encodeURIComponent(service.title)}`}
-                      className="cta-wipe inline-flex items-center gap-2 border border-[var(--text-light)]/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-light)] transition-colors group-hover:border-[var(--accent-gold)] hover:text-[var(--ink-dark)] [--cta-wipe-bg:var(--accent-gold)]"
+                      className="cta-wipe inline-flex shrink-0 items-center gap-2 border border-[var(--text-light)]/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-light)] transition-colors group-hover:border-[var(--accent-gold)] hover:text-[var(--ink-dark)] [--cta-wipe-bg:var(--accent-gold)]"
                     >
                       <span>Enquire</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

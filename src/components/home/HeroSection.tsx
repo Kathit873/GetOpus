@@ -51,15 +51,29 @@ export function HeroSection() {
   const [dossierMode, setDossierMode] = useState<DossierMode>("brief");
   const [stampKey, setStampKey] = useState(0);
   const [loupePos, setLoupePos] = useState({ x: 50, y: 50, active: false });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const dossierRef = useRef<HTMLDivElement | null>(null);
 
   const handleDossierMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (dossierMode !== "loupe") return;
     const rect = dossierRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setLoupePos({ x, y, active: true });
+    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const rx = ((50 - yPct) / 50) * 3.5;
+      const ry = ((xPct - 50) / 50) * 4.5;
+      setTilt({ rx, ry });
+    }
+
+    if (dossierMode === "loupe") {
+      setLoupePos({ x: xPct, y: yPct, active: true });
+    }
+  };
+
+  const handleDossierLeave = () => {
+    setTilt({ rx: 0, ry: 0 });
+    setLoupePos((prev) => ({ ...prev, active: false }));
   };
 
   const isSpread = dossierMode === "spread";
@@ -154,17 +168,36 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Tactile Stacked Paper Production Dossier (Madhur Virli inspired!) */}
+        {/* Right Tactile Stacked Paper Production Dossier with 3D tilt + Peekaboo Tab */}
         <div className="lg:col-span-5">
           <ParallaxLayer speed={-0.025}>
-            <div className="relative pt-6 sm:px-3">
-              {/* Underlying Sheet 2 (fans out when Spread is active or on hover) */}
+            <div className="group/dossier relative pt-6 sm:px-3">
+              {/* Peekaboo Bookmark Tab sticking out from top-right */}
+              <button
+                type="button"
+                onClick={() =>
+                  setDossierMode((m) =>
+                    m === "brief" ? "spread" : m === "spread" ? "loupe" : "brief"
+                  )
+                }
+                className="absolute right-8 top-1 z-0 flex items-center gap-1.5 border border-[#171715]/25 bg-[var(--accent-gold)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-all duration-300 group-hover/dossier:-translate-y-3 group-hover/dossier:rotate-2"
+              >
+                <span>
+                  {isSpread
+                    ? "Try Loupe →"
+                    : isLoupe
+                    ? "Back to Brief →"
+                    : "Peek Inside →"}
+                </span>
+              </button>
+
+              {/* Underlying Sheet 2 */}
               <div
                 aria-hidden="true"
                 className={`absolute inset-x-4 bottom-2 top-8 border border-[#171715]/25 bg-[var(--bg-cream-deep)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isSpread
-                    ? "-translate-x-5 -translate-y-4 -rotate-3 shadow-lg"
-                    : "-translate-x-1.5 translate-y-1.5 -rotate-1"
+                    ? "-translate-x-6 -translate-y-5 -rotate-3 shadow-lg"
+                    : "-translate-x-1.5 translate-y-1.5 -rotate-1 group-hover/dossier:-translate-x-3 group-hover/dossier:-rotate-2"
                 }`}
               >
                 <div className="airmail-stripe h-1.5 w-full opacity-80" />
@@ -180,8 +213,8 @@ export function HeroSection() {
                 aria-hidden="true"
                 className={`absolute inset-x-4 bottom-2 top-8 border border-[#171715]/25 bg-[#dfd0b8] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isSpread
-                    ? "translate-x-5 -translate-y-2 rotate-3 shadow-lg"
-                    : "translate-x-2 translate-y-2.5 rotate-1"
+                    ? "translate-x-6 -translate-y-3 rotate-3 shadow-lg"
+                    : "translate-x-2 translate-y-2.5 rotate-1 group-hover/dossier:translate-x-3.5 group-hover/dossier:rotate-2"
                 }`}
               >
                 {isSpread && (
@@ -191,24 +224,23 @@ export function HeroSection() {
                 )}
               </div>
 
-              {/* Main Interactive Paper Dossier */}
+              {/* Main Interactive Paper Dossier with live 3D perspective */}
               <div
                 ref={dossierRef}
                 onMouseMove={handleDossierMove}
-                onMouseLeave={() =>
-                  setLoupePos((prev) => ({ ...prev, active: false }))
-                }
+                onMouseLeave={handleDossierLeave}
                 data-cursor="preview"
                 data-cursor-label={isLoupe ? "LOUPE" : "INSPECT"}
-                className={`relative border border-[#171715]/25 bg-[var(--bg-cream)] text-[var(--ink-dark)] shadow-[10px_10px_0px_rgba(226,184,66,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isSpread ? "translate-y-3 rotate-[0.5deg]" : "hover:-translate-y-1"
-                }`}
+                style={{
+                  transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) ${
+                    isSpread ? "translateY(10px)" : ""
+                  }`,
+                }}
+                className="relative z-10 border border-[#171715]/25 bg-[var(--bg-cream)] text-[var(--ink-dark)] shadow-[10px_10px_0px_rgba(226,184,66,0.22)] transition-transform duration-200 ease-out"
               >
-                {/* Stationery Airmail Trim */}
                 <div className="airmail-stripe h-1.5 w-full" />
 
                 <div className="p-6 sm:p-8">
-                  {/* Dossier Header + Interactive Mode Switcher */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule-light)] pb-4">
                     <div>
                       <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-terracotta)]">
@@ -285,7 +317,7 @@ export function HeroSection() {
                         className="group flex items-start justify-between gap-3 py-3 transition-all duration-200 hover:bg-[var(--bg-cream-deep)]/50 hover:px-2"
                       >
                         <div className="flex items-start gap-3">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)] transition-transform duration-200 group-hover:scale-110" />
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)] transition-transform duration-200 group-hover:scale-125" />
                           <div>
                             <span className="block text-sm font-semibold text-[var(--ink-dark)]">
                               {item.title}
@@ -299,7 +331,6 @@ export function HeroSection() {
                     ))}
                   </ul>
 
-                  {/* Interactive QA Stamp + Footer */}
                   <div className="mt-6 flex items-center justify-between gap-4 border-t border-[var(--rule-light)] pt-4">
                     <button
                       key={stampKey}
@@ -327,7 +358,6 @@ export function HeroSection() {
                   )}
                 </div>
 
-                {/* Interactive Diamond Loupe Lens Overlay (when Loupe mode is toggled) */}
                 {isLoupe && loupePos.active && (
                   <div
                     aria-hidden="true"
@@ -335,7 +365,7 @@ export function HeroSection() {
                       left: `${loupePos.x}%`,
                       top: `${loupePos.y}%`,
                     }}
-                    className="pointer-events-none absolute z-20 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-[var(--ink-dark)] bg-[var(--bg-cream)]/90 p-3 text-center shadow-2xl backdrop-blur-sm"
+                    className="pointer-events-none absolute z-20 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-[var(--ink-dark)] bg-[var(--bg-cream)]/92 p-3 text-center shadow-2xl backdrop-blur-sm"
                   >
                     <Search className="h-4 w-4 text-[var(--accent-terracotta)]" />
                     <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--ink-dark)]">

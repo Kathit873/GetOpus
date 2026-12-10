@@ -144,10 +144,13 @@ export function Footer() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-light-muted)] transition-colors hover:text-[var(--text-light)]"
+            className="group inline-flex items-center gap-2.5 border border-[var(--rule-dark)] px-3.5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-light-muted)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--text-light)]"
           >
             <span>Back to top</span>
-            <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-1" />
+            <span className="relative flex h-4 w-4 items-center justify-center overflow-hidden">
+              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-5" />
+              <ArrowUp className="absolute h-3.5 w-3.5 translate-y-5 text-[var(--accent-gold)] transition-transform duration-300 group-hover:translate-y-0" />
+            </span>
           </button>
         </div>
       </div>

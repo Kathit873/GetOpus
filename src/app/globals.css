@@ -124,7 +124,23 @@ body {
   animation: opus-marquee 34s linear infinite;
 }
 
-.marquee-wrapper:hover .animate-opus-marquee {
+@keyframes opus-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-opus-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: opus-marquee-reverse 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-opus-marquee,
+.marquee-wrapper:hover .animate-opus-marquee-reverse {
   animation-play-state: paused;
 }
 
@@ -253,6 +269,7 @@ body {
   }
 
   .animate-opus-marquee,
+  .animate-opus-marquee-reverse,
   .animate-page-enter,
   .animate-stamp-press {
     animation: none !important;

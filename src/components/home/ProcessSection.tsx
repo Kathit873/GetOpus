@@ -79,7 +79,7 @@ export function ProcessSection() {
           </div>
         </div>
 
-        {/* 5-Stage Architectural Columns */}
+        {/* 5-Stage Architectural Columns with Folded Corner Peel */}
         <div className="mt-8 grid gap-px border border-[var(--rule-dark)] bg-[var(--rule-dark)] sm:grid-cols-2 lg:grid-cols-5">
           {HOW_IT_WORKS_STEPS.map((step, index) => {
             const isActive = activeIndex === index;
@@ -96,7 +96,7 @@ export function ProcessSection() {
                     if (!autoPlay) setActiveIndex(index);
                   }}
                   aria-pressed={isActive}
-                  className={`group relative flex h-full w-full flex-col justify-between p-6 text-left transition-all duration-300 ${
+                  className={`group relative flex h-full w-full flex-col justify-between overflow-hidden p-6 text-left transition-all duration-300 ${
                     isActive
                       ? "bg-[var(--bg-obsidian-soft)]"
                       : "bg-[var(--bg-obsidian)] hover:bg-[var(--bg-obsidian-soft)]/70"
@@ -107,6 +107,16 @@ export function ProcessSection() {
                     aria-hidden="true"
                     className={`absolute inset-x-0 top-0 h-[2px] origin-left bg-[var(--accent-gold)] transition-transform duration-300 ${
                       isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+
+                  {/* Folded Paper Corner Peel */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute right-0 top-0 h-0 w-0 border-l-[18px] border-t-[18px] border-l-transparent transition-all duration-300 ${
+                      isActive
+                        ? "border-t-[var(--accent-gold)] opacity-100"
+                        : "border-t-[var(--accent-gold)] opacity-0 group-hover:opacity-60"
                     }`}
                   />
 

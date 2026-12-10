@@ -5,11 +5,24 @@ import { MARQUEE_PHRASES, SITE_CONFIG } from "@/config/site";
 import { Reveal } from "@/components/Reveal";
 import { DrawRule, WordReveal } from "@/components/MotionPrimitives";
 
+const SECONDARY_MARQUEE = [
+  "ONE POINT OF CONTACT",
+  "TALENT MATCHING",
+  "MANAGED WORKFLOW",
+  "QUALITY CHECKED",
+  "ON-TIME DELIVERY",
+];
+
 export function IntroMarqueeSection() {
   const repeatedPhrases = [
     ...MARQUEE_PHRASES,
     ...MARQUEE_PHRASES,
     ...MARQUEE_PHRASES,
+  ];
+  const repeatedSecondary = [
+    ...SECONDARY_MARQUEE,
+    ...SECONDARY_MARQUEE,
+    ...SECONDARY_MARQUEE,
   ];
 
   return (
@@ -53,32 +66,55 @@ export function IntroMarqueeSection() {
         <DrawRule tone="light" className="mt-14" />
       </div>
 
-      {/* Tactile Hairline Editorial Marquee */}
-      <div className="marquee-wrapper relative mt-8 border-b border-[var(--rule-light)] bg-[var(--bg-cream-deep)]/75 py-5">
+      {/* Dual Counter-Scrolling Editorial Marquee */}
+      <div className="marquee-wrapper relative mt-8 border-b border-[var(--rule-light)] bg-[var(--bg-cream-deep)]/75">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[var(--bg-cream)] to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[var(--bg-cream)] to-transparent" />
 
-        <div className="animate-opus-marquee items-center">
-          {repeatedPhrases.map((phrase, idx) => (
-            <div
-              key={`${phrase}-${idx}`}
-              className="flex items-center gap-8 px-4 sm:gap-12 sm:px-6"
-            >
-              <span
-                className={`font-[family-name:var(--font-display)] text-xl font-bold tracking-[0.08em] sm:text-3xl ${
-                  idx % 2 === 0 ? "text-[var(--ink-dark)]" : "text-[var(--ink-muted)]"
-                }`}
+        {/* Track 1 — Forward */}
+        <div className="py-5">
+          <div className="animate-opus-marquee items-center">
+            {repeatedPhrases.map((phrase, idx) => (
+              <div
+                key={`${phrase}-${idx}`}
+                className="flex items-center gap-8 px-4 sm:gap-12 sm:px-6"
               >
-                {phrase}
-              </span>
-              <span
-                aria-hidden="true"
-                className="text-sm font-bold text-[var(--accent-terracotta)]"
+                <span
+                  className={`font-[family-name:var(--font-display)] text-xl font-bold tracking-[0.08em] sm:text-3xl ${
+                    idx % 2 === 0 ? "text-[var(--ink-dark)]" : "text-[var(--ink-muted)]"
+                  }`}
+                >
+                  {phrase}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="text-sm font-bold text-[var(--accent-terracotta)]"
+                >
+                  /
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Track 2 — Reverse Subtle Strip */}
+        <div className="border-t border-[var(--rule-light)] bg-[var(--bg-cream)]/60 py-2.5">
+          <div className="animate-opus-marquee-reverse items-center">
+            {repeatedSecondary.map((phrase, idx) => (
+              <div
+                key={`sec-${phrase}-${idx}`}
+                className="flex items-center gap-6 px-4 sm:px-6"
               >
-                /
-              </span>
-            </div>
-          ))}
+                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--ink-muted)]">
+                  {phrase}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-1 w-1 rounded-full bg-[var(--accent-terracotta)]"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
