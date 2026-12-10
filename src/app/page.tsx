@@ -5,6 +5,7 @@ import { ServicesSection } from "@/components/home/ServicesSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { WhyGetOpusSection } from "@/components/home/WhyGetOpusSection";
 import { EngagementFaqSection } from "@/components/home/EngagementFaqSection";
+import { StickerPlaygroundSection } from "@/components/home/StickerPlaygroundSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function HomePage() {
       <WhyGetOpusSection />
       <ProcessSection />
       <EngagementFaqSection />
+      <StickerPlaygroundSection />
       <FinalCtaSection />
     </>
   );
