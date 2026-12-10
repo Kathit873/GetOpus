@@ -26,7 +26,7 @@ export function IntroMarqueeSection() {
   ];
 
   return (
-    <section className="on-light relative overflow-hidden border-t border-[var(--rule-light)] bg-[var(--bg-cream)] pt-24 pb-20 text-[var(--ink-dark)] transition-colors duration-300 lg:pt-28 lg:pb-24">
+    <section className="on-light relative z-10 overflow-hidden border-t border-[var(--rule-light)] bg-[var(--bg-cream)] pt-24 pb-20 text-[var(--ink-dark)] transition-colors duration-300 lg:pt-28 lg:pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <div className="grid items-end gap-10 lg:grid-cols-12">

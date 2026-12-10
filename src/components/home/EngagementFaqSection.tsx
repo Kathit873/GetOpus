@@ -100,7 +100,7 @@ export function EngagementFaqSection() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
-    <section className="on-light relative border-t border-[var(--rule-light)] bg-[var(--bg-cream)] py-24 text-[var(--ink-dark)] transition-colors duration-300 lg:py-32">
+    <section className="on-light relative z-10 border-t border-[var(--rule-light)] bg-[var(--bg-cream)] py-24 text-[var(--ink-dark)] transition-colors duration-300 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Who We Work With */}
         <Reveal>

@@ -21,7 +21,7 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="on-dark relative border-t border-[var(--rule-dark)] bg-[var(--bg-obsidian)] py-24 transition-colors duration-300 lg:py-32"
+      className="on-dark relative z-10 border-t border-[var(--rule-dark)] bg-[var(--bg-obsidian)] py-24 transition-colors duration-300 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>

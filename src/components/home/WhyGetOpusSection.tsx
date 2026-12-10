@@ -24,7 +24,7 @@ export function WhyGetOpusSection() {
   };
 
   return (
-    <section className="on-light relative border-t border-[var(--rule-light)] bg-[var(--bg-cream)] py-24 text-[var(--ink-dark)] transition-colors duration-300 lg:py-32">
+    <section className="on-light relative z-10 border-t border-[var(--rule-light)] bg-[var(--bg-cream)] py-24 text-[var(--ink-dark)] transition-colors duration-300 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left Sticky Editorial Column with Playful Peekaboo Card */}

@@ -2,8 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, Check, Layers, Search } from "lucide-react";
+import KineticGrid from "@/components/ui/kinetic-grid";
 import { ParallaxLayer } from "@/components/Reveal";
 import { DrawRule, Magnetic, WordReveal } from "@/components/MotionPrimitives";
 
@@ -80,22 +80,14 @@ export function HeroSection() {
   const isLoupe = dossierMode === "loupe";
 
   return (
-    <section className="on-dark relative flex min-h-[100svh] items-center overflow-hidden bg-[var(--bg-obsidian)] pt-28 pb-20 transition-colors duration-300 lg:pt-32 lg:pb-24">
-      {/* Full-bleed atmospheric studio photography */}
-      <div className="pointer-events-none absolute inset-0">
-        <Image
-          src="/images/hero-studio.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-35"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-obsidian)] via-[var(--bg-obsidian)]/88 to-[var(--bg-obsidian)]/55" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-obsidian)] via-transparent to-[var(--bg-obsidian)]/70" />
-      </div>
+    <section className="on-dark relative overflow-hidden">
+      <KineticGrid
+        globalColor="monochrome"
+        className="flex min-h-[100svh] items-center pt-28 pb-20 lg:pt-32 lg:pb-24"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0D0C14]/70 via-transparent to-[#0D0C14]/90" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-end gap-14 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-end gap-14 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
         {/* Left Editorial Copy */}
         <div className="lg:col-span-7">
           <p className="animate-page-enter text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
@@ -380,7 +372,8 @@ export function HeroSection() {
             </div>
           </ParallaxLayer>
         </div>
-      </div>
+        </div>
+      </KineticGrid>
     </section>
   );
 }
