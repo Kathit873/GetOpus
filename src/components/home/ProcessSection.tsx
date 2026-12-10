@@ -66,14 +66,14 @@ export function ProcessSection() {
                   aria-pressed={isActive}
                   className={`group relative flex h-full w-full flex-col justify-between rounded-3xl border p-6 text-left transition-all duration-300 ${
                     isActive
-                      ? "border-[#786BFF]/60 bg-gradient-to-b from-[#191747]/90 to-[#11102B] shadow-[0_20px_60px_rgba(81,70,229,0.22)]"
-                      : "border-[#786BFF]/15 bg-[#11102B]/65 hover:border-[#786BFF]/35 hover:bg-[#11102B]"
+                      ? "border-[#786BFF]/50 bg-[#191747]/70"
+                      : "border-[#F7F7FF]/[0.08] bg-[#11102B]/65 hover:border-[#786BFF]/30 hover:bg-[#11102B]"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between">
                       <span
-                        className={`font-[family-name:var(--font-mono)] text-xs tracking-[0.2em] transition-colors ${
+                        className={`text-xs font-medium tracking-[0.2em] transition-colors ${
                           isCompletedOrActive
                             ? "text-[#786BFF]"
                             : "text-[#A6A5C4]/70"
@@ -82,9 +82,9 @@ export function ProcessSection() {
                         {step.number}
                       </span>
                       <span
-                        className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
+                        className={`h-2 w-2 rounded-full transition-all duration-300 ${
                           isActive
-                            ? "scale-110 bg-[#786BFF] shadow-[0_0_14px_#786BFF]"
+                            ? "bg-[#786BFF]"
                             : isCompletedOrActive
                             ? "bg-[#5146E5]"
                             : "bg-[#191747]"

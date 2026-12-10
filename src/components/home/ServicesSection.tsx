@@ -146,12 +146,7 @@ export function ServicesSection() {
                 delay={index * 70}
                 className={isTopRow ? "lg:col-span-3" : "lg:col-span-2"}
               >
-                <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#786BFF]/18 bg-gradient-to-b from-[#11102B] to-[#0B0A1F] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#786BFF]/50 hover:shadow-[0_24px_70px_rgba(81,70,229,0.18)]">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#5146E5]/0 blur-2xl transition-all duration-500 group-hover:bg-[#5146E5]/20"
-                  />
-
+                <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#F7F7FF]/[0.08] bg-[#11102B]/80 p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#786BFF]/40 hover:bg-[#141336]">
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="font-[family-name:var(--font-mono)] text-xs tracking-[0.18em] text-[#786BFF]">

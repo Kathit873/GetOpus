@@ -43,10 +43,9 @@ function ChannelIcon({ id }: { id: string }) {
 export default function ContactPage() {
   return (
     <div className="relative overflow-hidden bg-[#0B0A1F] pt-32 pb-24 lg:pt-40 lg:pb-32">
-      <div className="studio-grid pointer-events-none absolute inset-0 opacity-50" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-20 h-[440px] w-[540px] rounded-full bg-[#5146E5]/16 blur-[140px]"
+        className="pointer-events-none absolute right-0 top-20 h-[440px] w-[540px] rounded-full bg-[#191747]/50 blur-[160px]"
       />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">

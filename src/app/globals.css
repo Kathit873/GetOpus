@@ -40,25 +40,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(81, 70, 229, 0.45);
+  background-color: rgba(81, 70, 229, 0.35);
   color: #f7f7ff;
-}
-
-/* Subtle studio film grain overlay */
-.studio-grain {
-  background-image: radial-gradient(
-    rgba(247, 247, 255, 0.04) 1px,
-    transparent 0
-  );
-  background-size: 24px 24px;
-}
-
-/* Subtle editorial hairline grid */
-.studio-grid {
-  background-image:
-    linear-gradient(to right, rgba(120, 107, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(120, 107, 255, 0.055) 1px, transparent 1px);
-  background-size: 72px 72px;
 }
 
 /* Marquee animation */
@@ -74,40 +57,26 @@ body {
 .animate-opus-marquee {
   display: flex;
   width: max-content;
-  animation: opus-marquee 28s linear infinite;
+  animation: opus-marquee 32s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-opus-marquee {
   animation-play-state: paused;
 }
 
-/* Subtle floating frame motion */
+/* Subtle floating motion */
 @keyframes opus-float-slow {
   0%,
   100% {
     transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
-@keyframes opus-float-delayed {
-  0%,
-  100% {
-    transform: translate3d(0, 0px, 0);
-  }
-  50% {
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, -6px, 0);
   }
 }
 
 .animate-float-slow {
-  animation: opus-float-slow 7s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: opus-float-delayed 8.5s ease-in-out 1s infinite;
+  animation: opus-float-slow 8s ease-in-out infinite;
 }
 
 /* Smooth page enter */
@@ -132,7 +101,7 @@ body {
   outline-offset: 3px;
 }
 
-/* Custom Studio Cursor (fine-pointer desktop devices only) */
+/* Minimalist Editorial Cursor (fine-pointer desktop devices only) */
 @media (pointer: fine) and (hover: hover) {
   html.opus-custom-cursor,
   html.opus-custom-cursor * {
@@ -140,39 +109,27 @@ body {
   }
 }
 
-/* Universal Refined Text Hover Interactions */
+/* Universal Refined Editorial Text Hover Interactions (no neon glow) */
 @media (hover: hover) {
   main h1,
   main h2,
   main h3,
   main h4 {
     transition:
-      color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      text-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  main h1:hover,
-  main h2:hover,
-  main h3:hover,
-  main h4:hover {
-    text-shadow:
-      0 0 28px rgba(120, 107, 255, 0.42),
-      0 0 10px rgba(247, 247, 255, 0.14);
+      color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   main h1 span,
   main h2 span,
   main h3 span {
-    transition:
-      color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      text-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: color 260ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   main h1:hover span,
   main h2:hover span,
   main h3:hover span {
-    text-shadow: 0 0 24px rgba(120, 107, 255, 0.58);
+    color: #9e94ff;
   }
 
   main p:not([role="alert"]),
@@ -180,9 +137,7 @@ body {
   footer p,
   footer li,
   main label {
-    transition:
-      color 240ms ease,
-      text-shadow 240ms ease;
+    transition: color 220ms ease;
   }
 
   main p:not([role="alert"]):hover,
@@ -191,26 +146,17 @@ body {
   footer li:hover,
   main label:hover {
     color: #f7f7ff;
-    text-shadow: 0 0 18px rgba(120, 107, 255, 0.28);
-  }
-
-  main a:hover,
-  header a:hover,
-  footer a:hover {
-    text-shadow: 0 0 16px rgba(120, 107, 255, 0.35);
   }
 
   .marquee-wrapper span {
     transition:
-      color 260ms ease,
-      text-shadow 260ms ease,
-      -webkit-text-stroke-color 260ms ease;
+      color 240ms ease,
+      -webkit-text-stroke-color 240ms ease;
   }
 
   .marquee-wrapper span:hover {
     color: #f7f7ff;
-    -webkit-text-stroke-color: #786bff;
-    text-shadow: 0 0 28px rgba(120, 107, 255, 0.55);
+    -webkit-text-stroke-color: rgba(247, 247, 255, 0.8);
   }
 }
 
@@ -222,7 +168,6 @@ body {
 
   .animate-opus-marquee,
   .animate-float-slow,
-  .animate-float-delayed,
   .animate-page-enter {
     animation: none !important;
     transform: none !important;

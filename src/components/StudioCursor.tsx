@@ -9,7 +9,7 @@ export function StudioCursor() {
   const [visible, setVisible] = useState(false);
   const [pressed, setPressed] = useState(false);
   const [mode, setMode] = useState<CursorMode>("default");
-  const [previewLabel, setPreviewLabel] = useState("INSPECT");
+  const [previewLabel, setPreviewLabel] = useState("VIEW");
 
   const dotRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
@@ -61,7 +61,7 @@ export function StudioCursor() {
       const previewEl = target.closest("[data-cursor='preview']");
       if (previewEl) {
         const customLabel = previewEl.getAttribute("data-cursor-label");
-        setPreviewLabel(customLabel || "INSPECT");
+        setPreviewLabel(customLabel || "VIEW");
         setMode("preview");
         return;
       }
@@ -124,7 +124,7 @@ export function StudioCursor() {
     const onMouseUp = () => setPressed(false);
 
     const tick = () => {
-      const lerp = 0.18;
+      const lerp = 0.2;
       ringPos.current.x += (targetPos.current.x - ringPos.current.x) * lerp;
       ringPos.current.y += (targetPos.current.y - ringPos.current.y) * lerp;
 
@@ -166,7 +166,7 @@ export function StudioCursor() {
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      {/* Trailing Studio Viewfinder / Pill */}
+      {/* Trailing Minimalist Editorial Ring */}
       <div
         ref={ringRef}
         className="fixed left-0 top-0 -translate-x-1/2 -translate-y-1/2 will-change-transform"
@@ -174,36 +174,25 @@ export function StudioCursor() {
         <div
           className={`flex items-center justify-center transition-all duration-200 ease-out ${
             isPreview
-              ? "h-8 w-24 rounded-full border border-[#F7F7FF]/45 bg-[#5146E5]/90 shadow-[0_0_28px_rgba(81,70,229,0.7)] backdrop-blur-md"
+              ? "h-8 w-20 rounded-full border border-[#F7F7FF]/25 bg-[#F7F7FF] text-[#0B0A1F] shadow-lg"
               : isInteractive
-              ? "h-12 w-12 rounded-full border border-[#F7F7FF]/75 bg-[#5146E5]/20 shadow-[0_0_24px_rgba(120,107,255,0.45)]"
+              ? "h-11 w-11 rounded-full border border-[#786BFF]/60 bg-[#5146E5]/10 backdrop-blur-[2px]"
               : isText
-              ? "h-11 w-11 rounded-full border border-[#786BFF]/70 bg-[#786BFF]/10 shadow-[0_0_20px_rgba(120,107,255,0.3)]"
+              ? "h-9 w-9 rounded-full border border-[#F7F7FF]/25 bg-[#F7F7FF]/[0.03]"
               : isInput
-              ? "h-7 w-7 rounded-full border border-[#786BFF]/35 bg-transparent"
-              : "h-9 w-9 rounded-full border border-[#786BFF]/55 bg-[#191747]/15"
-          } ${pressed ? "scale-75" : "scale-100"}`}
+              ? "h-6 w-6 rounded-full border border-[#F7F7FF]/20 bg-transparent"
+              : "h-8 w-8 rounded-full border border-[#F7F7FF]/25 bg-transparent"
+          } ${pressed ? "scale-85" : "scale-100"}`}
         >
-          {isPreview ? (
-            <span className="font-[family-name:var(--font-mono)] text-[10px] font-semibold tracking-[0.16em] text-[#F7F7FF]">
+          {isPreview && (
+            <span className="text-[10px] font-semibold tracking-[0.14em] text-[#0B0A1F]">
               {previewLabel}
             </span>
-          ) : (
-            /* Subtle cinema viewfinder corner ticks in default/text modes */
-            !isInteractive &&
-            !isInput && (
-              <div className="relative h-full w-full">
-                <span className="absolute left-1/2 -top-[2px] h-1 w-[1px] -translate-x-1/2 bg-[#786BFF]/80" />
-                <span className="absolute left-1/2 -bottom-[2px] h-1 w-[1px] -translate-x-1/2 bg-[#786BFF]/80" />
-                <span className="absolute -left-[2px] top-1/2 h-[1px] w-1 -translate-y-1/2 bg-[#786BFF]/80" />
-                <span className="absolute -right-[2px] top-1/2 h-[1px] w-1 -translate-y-1/2 bg-[#786BFF]/80" />
-              </div>
-            )
           )}
         </div>
       </div>
 
-      {/* Instant Center Precision Core */}
+      {/* Crisp Center Dot */}
       <div
         ref={dotRef}
         className="fixed left-0 top-0 -translate-x-1/2 -translate-y-1/2 will-change-transform"
@@ -213,12 +202,12 @@ export function StudioCursor() {
             isPreview
               ? "h-0 w-0 opacity-0"
               : isInput
-              ? "h-5 w-[2px] rounded-full bg-[#786BFF] shadow-[0_0_10px_#786BFF]"
+              ? "h-4 w-[1.5px] rounded-full bg-[#F7F7FF]"
               : isInteractive
-              ? "h-2 w-2 rounded-full bg-[#F7F7FF] shadow-[0_0_14px_#F7F7FF]"
+              ? "h-1.5 w-1.5 rounded-full bg-[#F7F7FF]"
               : isText
-              ? "h-1.5 w-1.5 rounded-full bg-[#786BFF] shadow-[0_0_12px_#786BFF]"
-              : "h-2 w-2 rounded-full bg-[#F7F7FF] shadow-[0_0_12px_#786BFF]"
+              ? "h-1.5 w-1.5 rounded-full bg-[#786BFF]"
+              : "h-1.5 w-1.5 rounded-full bg-[#F7F7FF]"
           } ${pressed ? "scale-125" : "scale-100"}`}
         />
       </div>

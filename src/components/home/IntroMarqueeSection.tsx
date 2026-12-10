@@ -76,7 +76,7 @@ export function IntroMarqueeSection() {
               </span>
               <span
                 aria-hidden="true"
-                className="h-2 w-2 rotate-45 bg-[#786BFF] shadow-[0_0_12px_rgba(120,107,255,0.8)]"
+                className="h-1.5 w-1.5 rounded-full bg-[#786BFF]"
               />
             </div>
           ))}

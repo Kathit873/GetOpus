@@ -36,10 +36,9 @@ export default function AboutPage() {
     <div className="bg-[#0B0A1F]">
       {/* Editorial Hero */}
       <section className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
-        <div className="studio-grid pointer-events-none absolute inset-0 opacity-50" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/3 top-16 h-96 w-[560px] -translate-x-1/2 rounded-full bg-[#5146E5]/18 blur-[140px]"
+          className="pointer-events-none absolute left-1/3 top-16 h-96 w-[560px] -translate-x-1/2 rounded-full bg-[#191747]/55 blur-[160px]"
         />
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-10">

@@ -5,10 +5,9 @@ import { ArrowLeft, ArrowUpRight, Film } from "lucide-react";
 export default function NotFound() {
   return (
     <section className="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-[#0B0A1F] px-6 pt-28 pb-20">
-      <div className="studio-grid pointer-events-none absolute inset-0 opacity-50" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#5146E5]/20 blur-[140px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#191747]/55 blur-[160px]"
       />
 
       <div className="relative z-10 mx-auto max-w-2xl text-center">
@@ -39,7 +38,7 @@ export default function NotFound() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-[#5146E5] px-7 py-3.5 text-sm font-semibold text-[#F7F7FF] shadow-[0_0_28px_rgba(81,70,229,0.45)] transition-all hover:bg-[#786BFF]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#786BFF]/35 bg-[#5146E5] px-7 py-3.5 text-sm font-medium text-[#F7F7FF] transition-all hover:bg-[#5E53F0]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Home</span>

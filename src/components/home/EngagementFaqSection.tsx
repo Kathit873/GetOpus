@@ -83,7 +83,7 @@ export function EngagementFaqSection() {
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {ENGAGEMENT_OPTIONS.map((opt, idx) => (
               <Reveal key={opt.title} delay={idx * 80}>
-                <article className="flex h-full flex-col justify-between rounded-3xl border border-[#786BFF]/22 bg-gradient-to-b from-[#11102B] to-[#0B0A1F] p-8 transition-all duration-300 hover:border-[#786BFF]/55">
+                <article className="flex h-full flex-col justify-between rounded-3xl border border-[#F7F7FF]/[0.08] bg-[#11102B]/80 p-8 transition-all duration-300 hover:border-[#786BFF]/40">
                   <div>
                     <span className="inline-block rounded-full border border-[#786BFF]/30 bg-[#191747] px-3 py-1 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.16em] text-[#786BFF]">
                       {opt.badge}

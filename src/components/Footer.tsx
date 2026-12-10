@@ -41,9 +41,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-[#786BFF]/15 bg-[#0B0A1F]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#786BFF]/40 to-transparent" />
-
+    <footer className="relative border-t border-[#F7F7FF]/[0.08] bg-[#0B0A1F]">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}

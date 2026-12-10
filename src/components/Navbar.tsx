@@ -62,7 +62,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav Links */}
-        <div className="hidden items-center gap-1 rounded-full border border-[#786BFF]/15 bg-[#11102B]/70 px-2 py-1.5 backdrop-blur-md lg:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-[#F7F7FF]/[0.08] bg-[#11102B]/75 px-2 py-1.5 backdrop-blur-md lg:flex">
           {SITE_CONFIG.navLinks.map((item) => {
             const isActive =
               !item.href.includes("#") && pathname === item.href;
@@ -72,7 +72,7 @@ export function Navbar() {
                 href={item.href}
                 className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? "bg-[#191747] text-[#F7F7FF] shadow-[inset_0_0_0_1px_rgba(120,107,255,0.35)]"
+                    ? "bg-[#191747] text-[#F7F7FF]"
                     : "text-[#A6A5C4] hover:text-[#F7F7FF]"
                 }`}
               >
@@ -86,7 +86,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="group hidden items-center gap-2 rounded-full bg-[#5146E5] px-5 py-2.5 text-sm font-semibold text-[#F7F7FF] shadow-[0_0_25px_rgba(81,70,229,0.4)] transition-all duration-300 hover:bg-[#786BFF] hover:shadow-[0_0_32px_rgba(120,107,255,0.55)] sm:inline-flex"
+            className="group hidden items-center gap-2 rounded-full border border-[#786BFF]/30 bg-[#5146E5] px-5 py-2.5 text-sm font-medium text-[#F7F7FF] transition-all duration-300 hover:bg-[#5E53F0] sm:inline-flex"
           >
             <span>Get a Quote</span>
             <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -141,7 +141,7 @@ export function Navbar() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#5146E5] px-6 py-3.5 text-base font-semibold text-[#F7F7FF] shadow-[0_0_28px_rgba(81,70,229,0.45)] transition-colors hover:bg-[#786BFF]"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#786BFF]/30 bg-[#5146E5] px-6 py-3.5 text-base font-medium text-[#F7F7FF] transition-colors hover:bg-[#5E53F0]"
             >
               <span>Get a Quote</span>
               <ArrowUpRight className="h-4 w-4" />

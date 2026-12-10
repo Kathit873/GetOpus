@@ -405,8 +405,8 @@ export function ContactForm() {
                 onClick={() => handleChange("timeline", option)}
                 className={`rounded-xl border px-4 py-2.5 text-xs font-medium transition-all ${
                   selected
-                    ? "border-[#786BFF] bg-[#191747] text-[#F7F7FF] shadow-[0_0_20px_rgba(81,70,229,0.25)]"
-                    : "border-[#786BFF]/20 bg-[#0B0A1F]/80 text-[#A6A5C4] hover:border-[#786BFF]/45 hover:text-[#F7F7FF]"
+                    ? "border-[#786BFF] bg-[#191747] text-[#F7F7FF]"
+                    : "border-[#F7F7FF]/[0.1] bg-[#0B0A1F]/80 text-[#A6A5C4] hover:border-[#786BFF]/45 hover:text-[#F7F7FF]"
                 }`}
               >
                 {option}
@@ -495,7 +495,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#5146E5] px-7 py-3.5 text-sm font-semibold text-[#F7F7FF] shadow-[0_0_28px_rgba(81,70,229,0.45)] transition-all duration-300 hover:bg-[#786BFF] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
+          className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#786BFF]/35 bg-[#5146E5] px-7 py-3.5 text-sm font-medium text-[#F7F7FF] transition-all duration-300 hover:bg-[#5E53F0] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
         >
           {status === "submitting" ? (
             <>
