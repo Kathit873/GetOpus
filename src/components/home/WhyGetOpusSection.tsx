@@ -63,7 +63,7 @@ export function WhyGetOpusSection() {
                     type="button"
                     onClick={triggerPeekNote}
                     aria-label="Peekaboo GetOpus studio note"
-                    className={`absolute right-4 top-0 z-0 flex items-center gap-2.5 border border-[#171715]/25 bg-[var(--ink-dark)] px-4 py-2.5 text-left text-[var(--bg-cream)] shadow-lg transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                    className={`absolute right-4 top-0 z-0 flex items-center gap-2.5 border border-[var(--ink-dark)]/25 bg-[var(--ink-dark)] px-4 py-2.5 text-left text-[var(--bg-cream)] shadow-lg transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
                       peeking
                         ? "-translate-y-11 rotate-2 opacity-100"
                         : "translate-y-1 rotate-0 opacity-90"
@@ -78,7 +78,7 @@ export function WhyGetOpusSection() {
                   </button>
 
                   {/* Main Operating Principle Card */}
-                  <div className="relative z-10 border border-[#171715]/20 bg-[var(--bg-cream-deep)] transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--ink-dark)]">
+                  <div className="relative z-10 border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)] transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--ink-dark)]">
                     <div className="airmail-stripe h-1.5 w-full" />
                     <div className="p-6">
                       <div className="flex items-center justify-between gap-2">

@@ -46,7 +46,7 @@ function TiltEngagementCard({
         style={{
           transform: `perspective(950px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
         }}
-        className="group relative flex h-full flex-col justify-between overflow-hidden border border-[#171715]/20 bg-[var(--bg-cream-deep)]/65 p-8 transition-all duration-200 ease-out hover:border-[#171715]/45 hover:bg-[var(--bg-cream-deep)] hover:shadow-[8px_8px_0px_var(--ink-dark)]"
+        className="group relative flex h-full flex-col justify-between overflow-hidden border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)]/65 p-8 transition-all duration-200 ease-out hover:border-[var(--ink-dark)]/45 hover:bg-[var(--bg-cream-deep)] hover:shadow-[8px_8px_0px_var(--ink-dark)]"
       >
         {/* Rotating Corner Seal Badge */}
         <div
@@ -57,7 +57,7 @@ function TiltEngagementCard({
         </div>
 
         <div>
-          <span className="inline-block border border-[#171715]/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
+          <span className="inline-block border border-[var(--ink-dark)]/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
             {opt.badge}
           </span>
           <h3 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--ink-dark)]">
@@ -125,7 +125,7 @@ export function EngagementFaqSection() {
           </div>
         </Reveal>
 
-        <div className="grid gap-px border border-[#171715]/18 bg-[#171715]/18 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-px border border-[var(--ink-dark)]/18 bg-[var(--ink-dark)]/18 sm:grid-cols-2 lg:grid-cols-4">
           {TARGET_CUSTOMERS.map((group, idx) => (
             <Reveal key={group.title} delay={idx * 55}>
               <article className="group relative flex h-full flex-col justify-between overflow-hidden bg-[var(--bg-cream)] p-7 transition-colors duration-300 hover:bg-[var(--bg-cream-deep)]">
@@ -137,7 +137,7 @@ export function EngagementFaqSection() {
                 {/* Peekaboo Corner Tag */}
                 <span
                   aria-hidden="true"
-                  className="absolute right-3 top-3 translate-y-2 border border-[#171715]/20 bg-[var(--bg-cream)] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[var(--accent-terracotta)] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                  className="absolute right-3 top-3 translate-y-2 border border-[var(--ink-dark)]/20 bg-[var(--bg-cream)] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[var(--accent-terracotta)] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
                 >
                   {PARTNER_PEEK_NOTES[idx]}
                 </span>

@@ -180,31 +180,31 @@ export function ContactForm() {
       <div
         role="status"
         aria-live="polite"
-        className="border border-[#171715]/20 bg-[#EFE5D6] p-8 text-[#171715] sm:p-10"
+        className="border border-[var(--ink-dark)]/20 bg-[var(--bg-cream)] p-8 text-[var(--ink-dark)] sm:p-10"
       >
-        <CheckCircle2 className="h-8 w-8 text-[#AD4A3B]" />
-        <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-bold text-[#171715] sm:text-3xl">
+        <CheckCircle2 className="h-8 w-8 text-[var(--accent-terracotta)]" />
+        <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--ink-dark)] sm:text-3xl">
           Enquiry Received
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#5C574F] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
           Thanks,{" "}
-          <span className="font-semibold text-[#171715]">{form.fullName}</span>.
+          <span className="font-semibold text-[var(--ink-dark)]">{form.fullName}</span>.
           We&apos;ve captured your brief for{" "}
-          <span className="font-medium text-[#171715]">{form.service}</span>{" "}
+          <span className="font-medium text-[var(--ink-dark)]">{form.service}</span>{" "}
           (timeline:{" "}
-          <span className="font-medium text-[#171715]">{form.timeline}</span>).
+          <span className="font-medium text-[var(--ink-dark)]">{form.timeline}</span>).
         </p>
 
         {referenceId && (
-          <p className="mt-4 inline-block border border-[#171715]/25 bg-[#E4D7C3] px-3 py-1.5 text-xs font-semibold text-[#171715]">
+          <p className="mt-4 inline-block border border-[var(--ink-dark)]/25 bg-[var(--bg-cream-deep)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-dark)]">
             Enquiry ID: {referenceId}
           </p>
         )}
 
-        <div className="mt-6 border border-[#171715]/15 bg-[#E4D7C3]/70 p-4 text-xs leading-relaxed text-[#5C574F]">
-          <strong className="text-[#171715]">Integration Note:</strong> Connect
+        <div className="mt-6 border border-[var(--ink-dark)]/15 bg-[var(--bg-cream-deep)]/70 p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+          <strong className="text-[var(--ink-dark)]">Integration Note:</strong> Connect
           your email notifications and Notion / spreadsheet lead tracker inside{" "}
-          <code className="font-semibold text-[#171715]">
+          <code className="font-semibold text-[var(--ink-dark)]">
             src/app/api/contact/route.ts
           </code>
           .
@@ -213,7 +213,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={resetForm}
-          className="mt-7 inline-flex items-center gap-2 rounded-[2px] bg-[#171715] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#EFE5D6] transition-colors hover:bg-[#AD4A3B]"
+          className="mt-7 inline-flex items-center gap-2 rounded-[2px] bg-[var(--ink-dark)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--bg-cream)] transition-colors hover:bg-[var(--accent-terracotta)]"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Send Another Enquiry</span>
@@ -226,16 +226,16 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="on-light relative border border-[#171715]/20 bg-[var(--bg-cream)] text-[var(--ink-dark)] shadow-[10px_10px_0px_rgba(226,184,66,0.2)] transition-shadow duration-300 hover:shadow-[12px_12px_0px_var(--accent-gold)]"
+      className="on-light relative border border-[var(--ink-dark)]/20 bg-[var(--bg-cream)] text-[var(--ink-dark)] shadow-[10px_10px_0px_rgba(255,98,64,0.28)] transition-shadow duration-300 hover:shadow-[12px_12px_0px_var(--accent-gold)]"
     >
       <div className="airmail-stripe h-1.5 w-full" />
       <div className="p-7 sm:p-10">
       {status === "error" && serverMessage && (
         <div
           role="alert"
-          className="mb-6 flex items-start gap-3 border border-[#AD4A3B] bg-[#AD4A3B]/10 p-4 text-sm text-[#171715]"
+          className="mb-6 flex items-start gap-3 border border-[var(--accent-terracotta)] bg-[var(--accent-terracotta)]/10 p-4 text-sm text-[var(--ink-dark)]"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#AD4A3B]" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-terracotta)]" />
           <span>{serverMessage}</span>
         </div>
       )}
@@ -245,9 +245,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="fullName"
-            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C574F]"
+            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]"
           >
-            Full Name <span className="text-[#AD4A3B]">*</span>
+            Full Name <span className="text-[var(--accent-terracotta)]">*</span>
           </label>
           <input
             id="fullName"
@@ -259,12 +259,12 @@ export function ContactForm() {
             onChange={(e) => handleChange("fullName", e.target.value)}
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? "fullName-error" : undefined}
-            className={`mt-2 w-full border bg-[#F5EFE5] px-4 py-3 text-sm text-[#171715] placeholder-[#5C574F]/60 transition-colors focus:border-[#171715] focus:outline-none ${
-              errors.fullName ? "border-[#AD4A3B]" : "border-[#171715]/20"
+            className={`mt-2 w-full border bg-[#e6e1d8] px-4 py-3 text-sm text-[var(--ink-dark)] placeholder-[var(--ink-muted)]/60 transition-colors focus:border-[var(--ink-dark)] focus:outline-none ${
+              errors.fullName ? "border-[var(--accent-terracotta)]" : "border-[var(--ink-dark)]/20"
             }`}
           />
           {errors.fullName && (
-            <p id="fullName-error" className="mt-1.5 text-xs font-medium text-[#AD4A3B]">
+            <p id="fullName-error" className="mt-1.5 text-xs font-medium text-[var(--accent-terracotta)]">
               {errors.fullName}
             </p>
           )}
@@ -273,7 +273,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="company"
-            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C574F]"
+            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]"
           >
             Company / Business Name
           </label>
@@ -285,7 +285,7 @@ export function ContactForm() {
             placeholder="Business, brand, or agency name"
             value={form.company}
             onChange={(e) => handleChange("company", e.target.value)}
-            className="mt-2 w-full border border-[#171715]/20 bg-[#F5EFE5] px-4 py-3 text-sm text-[#171715] placeholder-[#5C574F]/60 transition-colors focus:border-[#171715] focus:outline-none"
+            className="mt-2 w-full border border-[var(--ink-dark)]/20 bg-[#e6e1d8] px-4 py-3 text-sm text-[var(--ink-dark)] placeholder-[var(--ink-muted)]/60 transition-colors focus:border-[var(--ink-dark)] focus:outline-none"
           />
         </div>
       </div>
@@ -295,9 +295,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="email"
-            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C574F]"
+            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]"
           >
-            Email Address <span className="text-[#AD4A3B]">*</span>
+            Email Address <span className="text-[var(--accent-terracotta)]">*</span>
           </label>
           <input
             id="email"
@@ -309,12 +309,12 @@ export function ContactForm() {
             onChange={(e) => handleChange("email", e.target.value)}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "email-error" : undefined}
-            className={`mt-2 w-full border bg-[#F5EFE5] px-4 py-3 text-sm text-[#171715] placeholder-[#5C574F]/60 transition-colors focus:border-[#171715] focus:outline-none ${
-              errors.email ? "border-[#AD4A3B]" : "border-[#171715]/20"
+            className={`mt-2 w-full border bg-[#e6e1d8] px-4 py-3 text-sm text-[var(--ink-dark)] placeholder-[var(--ink-muted)]/60 transition-colors focus:border-[var(--ink-dark)] focus:outline-none ${
+              errors.email ? "border-[var(--accent-terracotta)]" : "border-[var(--ink-dark)]/20"
             }`}
           />
           {errors.email && (
-            <p id="email-error" className="mt-1.5 text-xs font-medium text-[#AD4A3B]">
+            <p id="email-error" className="mt-1.5 text-xs font-medium text-[var(--accent-terracotta)]">
               {errors.email}
             </p>
           )}
@@ -323,9 +323,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="phone"
-            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C574F]"
+            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]"
           >
-            Phone / WhatsApp Number <span className="text-[#AD4A3B]">*</span>
+            Phone / WhatsApp Number <span className="text-[var(--accent-terracotta)]">*</span>
           </label>
           <input
             id="phone"
@@ -337,12 +337,12 @@ export function ContactForm() {
             onChange={(e) => handleChange("phone", e.target.value)}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "phone-error" : undefined}
-            className={`mt-2 w-full border bg-[#F5EFE5] px-4 py-3 text-sm text-[#171715] placeholder-[#5C574F]/60 transition-colors focus:border-[#171715] focus:outline-none ${
-              errors.phone ? "border-[#AD4A3B]" : "border-[#171715]/20"
+            className={`mt-2 w-full border bg-[#e6e1d8] px-4 py-3 text-sm text-[var(--ink-dark)] placeholder-[var(--ink-muted)]/60 transition-colors focus:border-[var(--ink-dark)] focus:outline-none ${
+              errors.phone ? "border-[var(--accent-terracotta)]" : "border-[var(--ink-dark)]/20"
             }`}
           />
           {errors.phone && (
-            <p id="phone-error" className="mt-1.5 text-xs font-medium text-[#AD4A3B]">
+            <p id="phone-error" className="mt-1.5 text-xs font-medium text-[var(--accent-terracotta)]">
               {errors.phone}
             </p>
           )}
@@ -353,9 +353,9 @@ export function ContactForm() {
       <div className="mt-6">
         <label
           htmlFor="service"
-          className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C574F]"
+          className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]"
         >
-          Service Required <span className="text-[#AD4A3B]">*</span>
+          Service Required <span className="text-[var(--accent-terracotta)]">*</span>
         </label>
         <select
           id="service"
@@ -364,21 +364,21 @@ export function ContactForm() {
           onChange={(e) => handleChange("service", e.target.value)}
           aria-invalid={Boolean(errors.service)}
           aria-describedby={errors.service ? "service-error" : undefined}
-          className={`mt-2 w-full border bg-[#F5EFE5] px-4 py-3 text-sm text-[#171715] transition-colors focus:border-[#171715] focus:outline-none ${
-            errors.service ? "border-[#AD4A3B]" : "border-[#171715]/20"
+          className={`mt-2 w-full border bg-[#e6e1d8] px-4 py-3 text-sm text-[var(--ink-dark)] transition-colors focus:border-[var(--ink-dark)] focus:outline-none ${
+            errors.service ? "border-[var(--accent-terracotta)]" : "border-[var(--ink-dark)]/20"
           }`}
         >
           <option value="" disabled>
             Select a service...
           </option>
           {SERVICE_OPTIONS.map((option) => (
-            <option key={option} value={option} className="bg-[#EFE5D6]">
+            <option key={option} value={option} className="bg-[var(--bg-cream)]">
               {option}
             </option>
           ))}
         </select>
         {errors.service && (
-          <p id="service-error" className="mt-1.5 text-xs font-medium text-[#AD4A3B]">
+          <p id="service-error" className="mt-1.5 text-xs font-medium text-[var(--accent-terracotta)]">
             {errors.service}
           </p>
         )}
@@ -386,8 +386,8 @@ export function ContactForm() {
 
       {/* Expected Timeline */}
       <div className="mt-6">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C574F]">
-          Expected Timeline <span className="text-[#AD4A3B]">*</span>
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+          Expected Timeline <span className="text-[var(--accent-terracotta)]">*</span>
         </span>
         <div
           role="radiogroup"
@@ -405,8 +405,8 @@ export function ContactForm() {
                 onClick={() => handleChange("timeline", option)}
                 className={`border px-4 py-2 text-xs font-medium transition-colors ${
                   selected
-                    ? "border-[#171715] bg-[#171715] text-[#EFE5D6]"
-                    : "border-[#171715]/20 bg-[#F5EFE5] text-[#5C574F] hover:border-[#171715] hover:text-[#171715]"
+                    ? "border-[var(--ink-dark)] bg-[var(--ink-dark)] text-[var(--bg-cream)]"
+                    : "border-[var(--ink-dark)]/20 bg-[#e6e1d8] text-[var(--ink-muted)] hover:border-[var(--ink-dark)] hover:text-[var(--ink-dark)]"
                 }`}
               >
                 {option}
@@ -415,7 +415,7 @@ export function ContactForm() {
           })}
         </div>
         {errors.timeline && (
-          <p className="mt-1.5 text-xs font-medium text-[#AD4A3B]">
+          <p className="mt-1.5 text-xs font-medium text-[var(--accent-terracotta)]">
             {errors.timeline}
           </p>
         )}
@@ -425,10 +425,10 @@ export function ContactForm() {
       <div className="mt-6">
         <label
           htmlFor="description"
-          className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C574F]"
+          className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]"
         >
           Project Description &amp; Quantity (if known){" "}
-          <span className="text-[#AD4A3B]">*</span>
+          <span className="text-[var(--accent-terracotta)]">*</span>
         </label>
         <textarea
           id="description"
@@ -439,12 +439,12 @@ export function ContactForm() {
           onChange={(e) => handleChange("description", e.target.value)}
           aria-invalid={Boolean(errors.description)}
           aria-describedby={errors.description ? "description-error" : undefined}
-          className={`mt-2 w-full resize-y border bg-[#F5EFE5] px-4 py-3 text-sm text-[#171715] placeholder-[#5C574F]/60 transition-colors focus:border-[#171715] focus:outline-none ${
-            errors.description ? "border-[#AD4A3B]" : "border-[#171715]/20"
+          className={`mt-2 w-full resize-y border bg-[#e6e1d8] px-4 py-3 text-sm text-[var(--ink-dark)] placeholder-[var(--ink-muted)]/60 transition-colors focus:border-[var(--ink-dark)] focus:outline-none ${
+            errors.description ? "border-[var(--accent-terracotta)]" : "border-[var(--ink-dark)]/20"
           }`}
         />
         {errors.description && (
-          <p id="description-error" className="mt-1.5 text-xs font-medium text-[#AD4A3B]">
+          <p id="description-error" className="mt-1.5 text-xs font-medium text-[var(--accent-terracotta)]">
             {errors.description}
           </p>
         )}
@@ -455,7 +455,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="budget"
-            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C574F]"
+            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]"
           >
             Budget (optional)
           </label>
@@ -466,14 +466,14 @@ export function ContactForm() {
             placeholder="Optional — share a target budget if any"
             value={form.budget}
             onChange={(e) => handleChange("budget", e.target.value)}
-            className="mt-2 w-full border border-[#171715]/20 bg-[#F5EFE5] px-4 py-3 text-sm text-[#171715] placeholder-[#5C574F]/60 transition-colors focus:border-[#171715] focus:outline-none"
+            className="mt-2 w-full border border-[var(--ink-dark)]/20 bg-[#e6e1d8] px-4 py-3 text-sm text-[var(--ink-dark)] placeholder-[var(--ink-muted)]/60 transition-colors focus:border-[var(--ink-dark)] focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="referenceLinks"
-            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C574F]"
+            className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]"
           >
             Reference Links (optional)
           </label>
@@ -484,20 +484,20 @@ export function ContactForm() {
             placeholder="Drive folder, Instagram reel, or style URL"
             value={form.referenceLinks}
             onChange={(e) => handleChange("referenceLinks", e.target.value)}
-            className="mt-2 w-full border border-[#171715]/20 bg-[#F5EFE5] px-4 py-3 text-sm text-[#171715] placeholder-[#5C574F]/60 transition-colors focus:border-[#171715] focus:outline-none"
+            className="mt-2 w-full border border-[var(--ink-dark)]/20 bg-[#e6e1d8] px-4 py-3 text-sm text-[var(--ink-dark)] placeholder-[var(--ink-muted)]/60 transition-colors focus:border-[var(--ink-dark)] focus:outline-none"
           />
         </div>
       </div>
 
-      <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#171715]/14 pt-6 sm:flex-row sm:items-center">
-        <p className="text-xs text-[#5C574F]">
+      <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[var(--rule-light)] pt-6 sm:flex-row sm:items-center">
+        <p className="text-xs text-[var(--ink-muted)]">
           Custom-scoped per brief — no rigid packages.
         </p>
 
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="cta-wipe inline-flex w-full items-center justify-center gap-2.5 rounded-[2px] bg-[#171715] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#EFE5D6] transition-colors hover:text-[#171715] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto [--cta-wipe-bg:#E2B842]"
+          className="cta-wipe inline-flex w-full items-center justify-center gap-2.5 rounded-[2px] bg-[var(--ink-dark)] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--bg-cream)] transition-colors hover:text-[var(--ink-dark)] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto [--cta-wipe-bg:var(--accent-gold)]"
         >
           {status === "submitting" ? (
             <>

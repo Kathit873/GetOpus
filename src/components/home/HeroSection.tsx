@@ -82,10 +82,10 @@ export function HeroSection() {
   return (
     <section className="on-dark relative overflow-hidden">
       <KineticGrid
-        globalColor="monochrome"
+        globalColor="brand"
         className="flex min-h-[100svh] items-center pt-28 pb-20 lg:pt-32 lg:pb-24"
       >
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0D0C14]/70 via-transparent to-[#0D0C14]/90" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F0A3A]/70 via-transparent to-[#0F0A3A]/90" />
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-end gap-14 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
         {/* Left Editorial Copy */}
@@ -172,7 +172,7 @@ export function HeroSection() {
                     m === "brief" ? "spread" : m === "spread" ? "loupe" : "brief"
                   )
                 }
-                className="absolute right-8 top-1 z-0 flex items-center gap-1.5 border border-[#171715]/25 bg-[var(--accent-gold)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-all duration-300 group-hover/dossier:-translate-y-3 group-hover/dossier:rotate-2"
+                className="absolute right-8 top-1 z-0 flex items-center gap-1.5 border border-[var(--ink-dark)]/25 bg-[var(--accent-gold)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-all duration-300 group-hover/dossier:-translate-y-3 group-hover/dossier:rotate-2"
               >
                 <span>
                   {isSpread
@@ -186,7 +186,7 @@ export function HeroSection() {
               {/* Underlying Sheet 2 */}
               <div
                 aria-hidden="true"
-                className={`absolute inset-x-4 bottom-2 top-8 border border-[#171715]/25 bg-[var(--bg-cream-deep)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`absolute inset-x-4 bottom-2 top-8 border border-[var(--ink-dark)]/25 bg-[var(--bg-cream-deep)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isSpread
                     ? "-translate-x-6 -translate-y-5 -rotate-3 shadow-lg"
                     : "-translate-x-1.5 translate-y-1.5 -rotate-1 group-hover/dossier:-translate-x-3 group-hover/dossier:-rotate-2"
@@ -203,7 +203,7 @@ export function HeroSection() {
               {/* Underlying Sheet 3 */}
               <div
                 aria-hidden="true"
-                className={`absolute inset-x-4 bottom-2 top-8 border border-[#171715]/25 bg-[#dfd0b8] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`absolute inset-x-4 bottom-2 top-8 border border-[var(--ink-dark)]/25 bg-[#c2baad] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isSpread
                     ? "translate-x-6 -translate-y-3 rotate-3 shadow-lg"
                     : "translate-x-2 translate-y-2.5 rotate-1 group-hover/dossier:translate-x-3.5 group-hover/dossier:rotate-2"
@@ -228,7 +228,7 @@ export function HeroSection() {
                     isSpread ? "translateY(10px)" : ""
                   }`,
                 }}
-                className="relative z-10 border border-[#171715]/25 bg-[var(--bg-cream)] text-[var(--ink-dark)] shadow-[10px_10px_0px_rgba(226,184,66,0.22)] transition-transform duration-200 ease-out"
+                className="relative z-10 border border-[var(--ink-dark)]/25 bg-[var(--bg-cream)] text-[var(--ink-dark)] shadow-[10px_10px_0px_rgba(255,98,64,0.28)] transition-transform duration-200 ease-out"
               >
                 <div className="airmail-stripe h-1.5 w-full" />
 
@@ -246,7 +246,7 @@ export function HeroSection() {
                     <div
                       role="group"
                       aria-label="Inspect brief folder"
-                      className="inline-flex border border-[#171715]/20 bg-[var(--bg-cream-deep)] p-0.5"
+                      className="inline-flex border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)] p-0.5"
                     >
                       {(
                         [
@@ -277,7 +277,7 @@ export function HeroSection() {
                   </div>
 
                   {/* Scope Tabs */}
-                  <div className="mt-5 grid grid-cols-2 border border-[#171715]/18 bg-[var(--bg-cream-deep)]">
+                  <div className="mt-5 grid grid-cols-2 border border-[var(--ink-dark)]/18 bg-[var(--bg-cream-deep)]">
                     <button
                       type="button"
                       onClick={() => setActiveScope("video")}

@@ -12,10 +12,10 @@ export default function NotFound() {
   return (
     <section className="on-dark relative overflow-hidden">
       <KineticGrid
-        globalColor="monochrome"
+        globalColor="brand"
         className="flex min-h-[88vh] items-center justify-center px-6 pt-28 pb-20"
       >
-        <div className="relative z-10 mx-auto max-w-2xl border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)]/95 shadow-[10px_10px_0px_rgba(226,184,66,0.18)] backdrop-blur-sm">
+        <div className="relative z-10 mx-auto max-w-2xl border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)]/95 shadow-[10px_10px_0px_rgba(255,98,64,0.22)] backdrop-blur-sm">
           <div className="airmail-stripe h-1.5 w-full" />
 
           <div className="p-10 text-center sm:p-14">

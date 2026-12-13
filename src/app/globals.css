@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #0d0c14;
-  --bg-obsidian-soft: #15141f;
-  --bg-cream: #efe5d6;
-  --bg-cream-deep: #e4d7c3;
-  --ink-dark: #171715;
-  --ink-muted: #5c574f;
-  --text-light: #f5f1e8;
-  --text-light-muted: #a8a399;
-  --accent-gold: #e2b842;
-  --accent-terracotta: #ad4a3b;
-  --rule-dark: rgba(245, 241, 232, 0.14);
-  --rule-light: rgba(23, 23, 21, 0.14);
+  --bg-obsidian: #0f0a3a;
+  --bg-obsidian-soft: #181154;
+  --bg-cream: #d8d2c7;
+  --bg-cream-deep: #ccc4b7;
+  --ink-dark: #0f0a3a;
+  --ink-muted: #39345e;
+  --text-light: #d8d2c7;
+  --text-light-muted: #b5aec4;
+  --accent-gold: #ff6240;
+  --accent-terracotta: #ff6240;
+  --rule-dark: rgba(216, 210, 199, 0.16);
+  --rule-light: rgba(15, 10, 58, 0.16);
 }
 
 @theme inline {
@@ -212,7 +212,7 @@ body {
   .on-dark h1:hover,
   .on-dark h2:hover,
   .on-dark h3:hover {
-    color: #ffffff;
+    color: #f5f2eb;
   }
 
   .on-dark p:not([role="alert"]):hover,
@@ -220,7 +220,7 @@ body {
   .on-dark label:hover,
   footer p:hover,
   footer li:hover {
-    color: #ffffff;
+    color: #f5f2eb;
   }
 
   .on-light h1:hover,
@@ -229,7 +229,7 @@ body {
   .on-light p:not([role="alert"]):hover,
   .on-light li:hover,
   .on-light label:hover {
-    color: #000000;
+    color: #090624;
   }
 
   .on-dark h1:hover span,

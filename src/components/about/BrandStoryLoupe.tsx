@@ -28,13 +28,13 @@ export function BrandStoryLoupe({ story }: BrandStoryLoupeProps) {
       onMouseLeave={() => setPos((p) => ({ ...p, active: false }))}
       data-cursor="preview"
       data-cursor-label="LOUPE"
-      className="relative overflow-hidden border border-[#171715]/20 bg-[var(--bg-cream-deep)]/75 p-8 transition-shadow duration-300 hover:shadow-[8px_8px_0px_var(--ink-dark)] sm:p-10"
+      className="relative overflow-hidden border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)]/75 p-8 transition-shadow duration-300 hover:shadow-[8px_8px_0px_var(--ink-dark)] sm:p-10"
     >
       <div className="airmail-stripe absolute inset-x-0 top-0 h-1.5" />
 
       <div className="grid items-center gap-8 pt-2 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <div className="inline-flex items-center gap-2 border border-[#171715]/20 px-3 py-1">
+          <div className="inline-flex items-center gap-2 border border-[var(--ink-dark)]/20 px-3 py-1">
             <Search className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-muted)]">
               Brand Story — Hover to Inspect with Loupe
@@ -52,7 +52,7 @@ export function BrandStoryLoupe({ story }: BrandStoryLoupeProps) {
         </div>
 
         <div className="flex justify-start lg:col-span-4 lg:justify-end">
-          <div className="border border-[#171715]/20 bg-[var(--bg-cream)] p-6 text-left transition-transform duration-300 hover:-rotate-1">
+          <div className="border border-[var(--ink-dark)]/20 bg-[var(--bg-cream)] p-6 text-left transition-transform duration-300 hover:-rotate-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-terracotta)]">
               Latin Root
             </p>

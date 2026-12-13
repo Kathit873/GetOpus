@@ -95,7 +95,7 @@ export function StickerPlaygroundSection() {
           look={look}
           fill={look === "stickers" ? 0.28 : 0.26}
           size={0.08}
-          color="#e2b842"
+          color="#ff6240"
           className="relative z-10 !h-full"
         />
       </div>

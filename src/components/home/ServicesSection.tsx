@@ -111,7 +111,7 @@ export function ServicesSection() {
                     {/* Peekaboo Paper Tag that pops up on row hover */}
                     <div
                       aria-hidden="true"
-                      className={`hidden border border-[#171715]/25 bg-[var(--bg-cream)] px-3 py-2 text-[var(--ink-dark)] shadow-[4px_4px_0px_var(--accent-gold)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] xl:block ${
+                      className={`hidden border border-[var(--ink-dark)]/25 bg-[var(--bg-cream)] px-3 py-2 text-[var(--ink-dark)] shadow-[4px_4px_0px_var(--accent-gold)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] xl:block ${
                         isHovered
                           ? "translate-y-0 -rotate-2 opacity-100"
                           : "pointer-events-none translate-y-6 rotate-3 opacity-0"

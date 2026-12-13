@@ -97,7 +97,7 @@ export default function AboutPage() {
             </Reveal>
 
             <Reveal delay={70} className="lg:col-span-6">
-              <article className="group flex h-full flex-col justify-between border border-[#171715]/18 bg-[var(--bg-cream)] p-8 transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--ink-dark)]">
+              <article className="group flex h-full flex-col justify-between border border-[var(--ink-dark)]/18 bg-[var(--bg-cream)] p-8 transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--ink-dark)]">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-terracotta)]">
                     01 / Mission
@@ -113,7 +113,7 @@ export default function AboutPage() {
             </Reveal>
 
             <Reveal delay={140} className="lg:col-span-6">
-              <article className="group flex h-full flex-col justify-between border border-[#171715]/18 bg-[var(--bg-cream)] p-8 transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--ink-dark)]">
+              <article className="group flex h-full flex-col justify-between border border-[var(--ink-dark)]/18 bg-[var(--bg-cream)] p-8 transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--ink-dark)]">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-terracotta)]">
                     02 / Vision

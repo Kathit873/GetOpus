@@ -26,7 +26,7 @@ const MAX_WARP = 24;
 const DOT_SPACING = 28;
 const LERP_SPEED = 0.08;
 
-const LINE_BASE = { r: 255, g: 255, b: 255, a: 0.13 };
+const LINE_BASE = { r: 216, g: 210, b: 199, a: 0.14 };
 const NODE_BASE_RADIUS = 1.8;
 const NODE_ACTIVE_RADIUS = 3.2;
 
@@ -57,7 +57,7 @@ export default function KineticGrid({
 }: {
   children?: ReactNode;
   className?: string;
-  globalColor?: "default" | "monochrome";
+  globalColor?: "default" | "monochrome" | "brand";
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -166,6 +166,13 @@ export default function KineticGrid({
           nodeActive: { r: 255, g: 255, b: 255, a: 1.0 },
           glow: "255,255,255",
           ripple: "255,255,255",
+        },
+        brand: {
+          bg: "#0f0a3a",
+          lineActive: { r: 255, g: 98, b: 64, a: 0.9 },
+          nodeActive: { r: 255, g: 98, b: 64, a: 1.0 },
+          glow: "255,98,64",
+          ripple: "255,98,64",
         },
       }[globalColor ?? "default"];
 
@@ -385,7 +392,11 @@ export default function KineticGrid({
     <div
       className={cn(
         "relative w-full min-h-screen overflow-hidden",
-        globalColor === "monochrome" ? "bg-[#000000]" : "bg-[#161618]",
+        globalColor === "monochrome"
+          ? "bg-[#000000]"
+          : globalColor === "brand"
+          ? "bg-[#0f0a3a]"
+          : "bg-[#161618]",
         className,
       )}
     >
