@@ -41,7 +41,7 @@ export function ProcessSection() {
 
             <div className="flex flex-col items-start gap-4 lg:items-end">
               <p className="max-w-md text-sm leading-relaxed text-[var(--text-light-muted)] sm:text-base lg:text-right">
-                You experience GetOpus as one responsive partner—while we
+                You experience GetOpus as one responsive partner, while we
                 handle talent selection, coordination, and quality review behind
                 the scenes.
               </p>

@@ -23,12 +23,7 @@ interface FormState {
   referenceLinks: string;
 }
 
-const SERVICE_OPTIONS = [
-  ...SERVICES.map((s) => s.title),
-  "One-Time Projects",
-  "Ongoing Creative Support",
-  "Multiple Services",
-];
+const SERVICE_OPTIONS = SERVICES.map((s) => s.title);
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -463,7 +458,7 @@ export function ContactForm() {
             id="budget"
             name="budget"
             type="text"
-            placeholder="Optional — share a target budget if any"
+            placeholder="Optional share a target budget if any"
             value={form.budget}
             onChange={(e) => handleChange("budget", e.target.value)}
             className="mt-2 w-full border border-[var(--ink-dark)]/20 bg-[#e6e1d8] px-4 py-3 text-sm text-[var(--ink-dark)] placeholder-[var(--ink-muted)]/60 transition-colors focus:border-[var(--ink-dark)] focus:outline-none"
@@ -491,7 +486,7 @@ export function ContactForm() {
 
       <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[var(--rule-light)] pt-6 sm:flex-row sm:items-center">
         <p className="text-xs text-[var(--ink-muted)]">
-          Custom-scoped per brief — no rigid packages.
+          Custom-scoped per brief, no rigid packages.
         </p>
 
         <button
@@ -506,7 +501,7 @@ export function ContactForm() {
             </>
           ) : (
             <>
-              <span>Get a Quote</span>
+              <span>Get Started</span>
               <ArrowUpRight className="h-4 w-4" />
             </>
           )}

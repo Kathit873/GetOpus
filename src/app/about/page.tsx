@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, X } from "lucide-react";
 import { SITE_CONFIG, TARGET_CUSTOMERS } from "@/config/site";
-import { ParallaxLayer, Reveal } from "@/components/Reveal";
+import { Reveal } from "@/components/Reveal";
 import { DrawRule, Magnetic, WordReveal } from "@/components/MotionPrimitives";
 import { BrandStoryLoupe } from "@/components/about/BrandStoryLoupe";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
@@ -50,41 +49,9 @@ export default function AboutPage() {
               businesses and marketing agencies get their creative work done by
               finding the right professionals and managing the entire process.
               From understanding your requirements to coordinating the work and
-              delivering the final output, we take care of it.{" "}
-              <span className="font-medium text-[var(--text-light)]">
-                You tell us what you need. We take care of the rest.
-              </span>
+              delivering the final output, we take care of it.
             </p>
           </div>
-
-          <ParallaxLayer speed={-0.025} className="mt-14">
-            <div className="border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)] p-2.5 transition-transform duration-500 hover:-translate-y-1">
-              <div className="relative aspect-[16/8] overflow-hidden">
-                <Image
-                  src="/images/hero-studio.jpg"
-                  alt="GetOpus creative direction desk and studio space"
-                  fill
-                  priority
-                  sizes="(max-width: 1280px) 100vw, 1200px"
-                  className="object-cover transition-transform duration-700 hover:scale-[1.02]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-obsidian)]/85 via-transparent to-[var(--bg-obsidian)]/25" />
-                <div className="absolute inset-x-6 bottom-6 flex flex-wrap items-end justify-between gap-4">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
-                      {SITE_CONFIG.tagline}
-                    </p>
-                    <p className="mt-1 font-[family-name:var(--font-display)] text-base font-semibold text-[var(--text-light)] sm:text-lg">
-                      {SITE_CONFIG.corePromise}
-                    </p>
-                  </div>
-                  <span className="border border-[var(--rule-dark)] bg-[var(--bg-obsidian)]/85 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--text-light-muted)]">
-                    Brief • Match • QA • Deliver
-                  </span>
-                </div>
-              </div>
-            </div>
-          </ParallaxLayer>
         </div>
       </section>
 
@@ -153,7 +120,7 @@ export default function AboutPage() {
                   href="/contact"
                   className="cta-wipe inline-flex w-fit items-center gap-2 rounded-[2px] bg-[var(--accent-gold)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-colors [--cta-wipe-bg:var(--text-light)]"
                 >
-                  <span>Get a Quote</span>
+                  <span>Get Started</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </Magnetic>

@@ -66,7 +66,7 @@ export function Footer() {
                   href="/contact"
                   className="cta-wipe inline-flex items-center justify-center rounded-[2px] border border-[var(--text-light)]/25 bg-transparent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-light)] transition-colors hover:text-[var(--ink-dark)] [--cta-wipe-bg:var(--accent-gold)]"
                 >
-                  Get a Quote
+                  Get Started
                 </Link>
               </Magnetic>
             </div>

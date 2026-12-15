@@ -94,25 +94,19 @@ export function HeroSection() {
             Your On-Demand Creative Partner
           </p>
 
-          <h1 className="mt-6 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.06] tracking-tight text-[var(--text-light)] sm:text-5xl lg:text-[3.9rem]">
-            <WordReveal text="Need creative work done?" />
+          <h1 className="mt-6 font-[family-name:var(--font-display)] text-3xl font-bold uppercase leading-[1.08] tracking-tight text-[var(--text-light)] sm:text-5xl lg:text-[3.45rem]">
+            <WordReveal text="NEED CREATIVE WORK DONE?" />
             <span className="block">
               <WordReveal
-                text="We've got you covered."
+                text="WE'VE GOT YOU COVERED."
                 delay={220}
-                highlightWords={["We've", "got", "you", "covered."]}
+                highlightWords={["WE'VE", "GOT", "YOU", "COVERED."]}
                 highlightClassName="font-semibold italic text-[var(--accent-gold)]"
               />
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-light-muted)] sm:text-lg">
-            We help businesses with video editing, social media designs and
-            other creative work. We find the right people and manage the work
-            from start to finish.
-          </p>
-
-          <p className="mt-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--text-light)]/85">
+          <p className="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-[var(--text-light)]/85">
             One place for all your creative needs.
           </p>
 
@@ -122,7 +116,7 @@ export function HeroSection() {
                 href="/contact"
                 className="cta-wipe inline-flex items-center gap-2.5 rounded-[2px] bg-[var(--accent-gold)] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-colors duration-300 [--cta-wipe-bg:var(--text-light)]"
               >
-                <span>Get a Quote</span>
+                <span>Get Started</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Magnetic>
@@ -195,7 +189,7 @@ export function HeroSection() {
                 <div className="airmail-stripe h-1.5 w-full opacity-80" />
                 {isSpread && (
                   <p className="px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-dark)]">
-                    Sheet 02 — Vetted Talent Match
+                    Sheet 02: Vetted Talent Match
                   </p>
                 )}
               </div>
@@ -211,7 +205,7 @@ export function HeroSection() {
               >
                 {isSpread && (
                   <p className="px-4 py-2 text-right text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
-                    Sheet 03 — Quality Assurance
+                    Sheet 03: Quality Assurance
                   </p>
                 )}
               </div>

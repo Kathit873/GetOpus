@@ -47,8 +47,8 @@ export function IntroMarqueeSection() {
               <p className="text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
                 Businesses often spend hours searching for video editors and
                 designers, managing scattered chats, and chasing deadlines.
-                GetOpus replaces that friction with one managed creative partner—
-                {SITE_CONFIG.corePromise.toLowerCase()}
+                GetOpus replaces that friction with one managed creative partner.{" "}
+                {SITE_CONFIG.corePromise}
               </p>
               <div className="mt-6">
                 <Link

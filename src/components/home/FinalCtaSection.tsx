@@ -12,10 +12,10 @@ interface FinalCtaSectionProps {
 }
 
 export function FinalCtaSection({
-  headline = "Have a project",
-  accentWord = "in mind?",
-  description = "Looking for someone to handle your video editing or design requirements? Tell us what you need, and let's see how GetOpus can help. Let's get your creative work started.",
-  ctaLabel = "Get a Quote",
+  headline = "HAVE A PROJECT",
+  accentWord = "IN MIND?",
+  description = "Share your video editing or design goals, and let's get your creative work started.",
+  ctaLabel = "Get Started",
 }: FinalCtaSectionProps) {
   return (
     <section className="on-dark relative z-10 border-t border-[var(--rule-dark)] bg-[var(--bg-obsidian)] py-24 transition-colors duration-300 lg:py-32">
@@ -24,12 +24,12 @@ export function FinalCtaSection({
           <div className="border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)]">
             <div className="airmail-stripe h-1.5 w-full" />
             <div className="px-8 py-16 text-center sm:px-14 sm:py-24">
-              <div className="mx-auto max-w-3xl">
+              <div className="mx-auto max-w-4xl">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
                   Start Your Brief
                 </p>
 
-                <h2 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-tight text-[var(--text-light)] sm:text-5xl lg:text-6xl">
+                <h2 className="mt-5 font-[family-name:var(--font-display)] text-5xl font-bold uppercase leading-[1.0] tracking-tight text-[var(--text-light)] sm:text-6xl lg:text-[4.75rem]">
                   <WordReveal text={headline} />{" "}
                   <span className="block">
                     <WordReveal

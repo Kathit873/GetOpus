@@ -24,7 +24,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: {
-    default: "GetOpus — Your On-Demand Creative Partner",
+    default: "GetOpus | Your On-Demand Creative Partner",
     template: "%s | GetOpus",
   },
   description: SITE_CONFIG.description,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     "social media design",
   ],
   openGraph: {
-    title: "GetOpus — Your On-Demand Creative Partner",
+    title: "GetOpus | Your On-Demand Creative Partner",
     description: SITE_CONFIG.description,
     type: "website",
     siteName: "GetOpus",

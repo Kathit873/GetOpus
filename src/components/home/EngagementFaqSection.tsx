@@ -176,7 +176,7 @@ export function EngagementFaqSection() {
               </div>
               <p className="max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
                 Every quote is tailored to your deliverables, volume, and
-                timeline—never locked into rigid one-size-fits-all tiers.
+                timeline, never locked into rigid one-size-fits-all tiers.
               </p>
             </div>
           </Reveal>

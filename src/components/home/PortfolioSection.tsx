@@ -103,7 +103,7 @@ export function PortfolioSection() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#A6A5C4] sm:text-base">
-              Curated studio and self-initiated samples grouped by service—each
+              Curated studio and self-initiated samples grouped by service, each
               clearly labeled to demonstrate real craft, pacing, and visual
               standards.
             </p>
@@ -152,7 +152,7 @@ export function PortfolioSection() {
                 >
                   <Image
                     src={item.image}
-                    alt={`${item.title} — ${item.serviceCategory}`}
+                    alt={`${item.title}: ${item.serviceCategory}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"

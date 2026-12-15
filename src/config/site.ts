@@ -5,13 +5,13 @@ export const SITE_CONFIG = {
   shortPitch:
     "GetOpus helps businesses with video editing and graphic design work. We find the right creative professionals and manage everything from start to finish.",
   corePromise:
-    "You tell us what you need. We find the right creative person and manage the work from start to finish.",
+    "We find the right creative person and manage the work from start to finish.",
   mission:
     "To make professional creative services more accessible, organised and reliable for businesses.",
   vision:
     "To build a trusted creative services ecosystem that connects businesses with the right creative talent while simplifying how creative work gets done.",
   brandStory:
-    '"Opus" is a Latin word associated with a work or piece of art. The GetOpus logo inspiration comes from a magnifying glass used by the founder\'s grandfather in the diamond industry to inspect small details in diamonds—representing precision, attention to detail, and the value of every piece of work.',
+    '"Opus" is a Latin word associated with a work or piece of art. The GetOpus logo inspiration comes from a magnifying glass used by the founder\'s grandfather in the diamond industry to inspect small details in diamonds, representing precision, attention to detail, and the value of every piece of work.',
   description:
     "GetOpus is a managed creative services partner that helps businesses, brands, and marketing agencies get video editing and social media design done from brief to final delivery.",
   navLinks: [
@@ -46,18 +46,18 @@ export const SITE_CONFIG = {
     {
       id: "email",
       label: "Business Email",
-      value: "Email placeholder — confirm studio inbox",
-      displayNote: "Update in src/config/site.ts once confirmed",
-      href: null as string | null,
-      isPlaceholder: true,
+      value: "getopus.official@gmail.com",
+      displayNote: "Primary studio inbox",
+      href: "mailto:getopus.official@gmail.com",
+      isPlaceholder: false,
     },
     {
       id: "whatsapp",
       label: "WhatsApp",
-      value: "WhatsApp placeholder — confirm business number",
-      displayNote: "Update in src/config/site.ts once confirmed",
-      href: null as string | null,
-      isPlaceholder: true,
+      value: "9313615505",
+      displayNote: "Direct WhatsApp contact",
+      href: "https://wa.me/919313615505",
+      isPlaceholder: false,
     },
   ],
 } as const;
@@ -185,7 +185,7 @@ export interface PortfolioItem {
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: "sample-youtube-feature",
-    title: "Founder Breakdown — Long-Form YouTube Cut",
+    title: "Founder Breakdown: Long-Form YouTube Cut",
     serviceCategory: "YouTube editing",
     sampleBadge: "Studio Sample",
     formatLabel: "16:9 YouTube Edit",
@@ -266,7 +266,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     shortDescription:
       "Multi-slide educational and brand storytelling carousel crafted with crisp typographic hierarchy, structured whitespace, and swipe flow.",
     creativeApproach:
-      "Designed so every slide resolves one clear idea while pulling the viewer naturally into the next card—built for saves and brand recall.",
+      "Designed so every slide resolves one clear idea while pulling the viewer naturally into the next card, built for saves and brand recall.",
     deliverables: [
       "Cover Hook Slide",
       "Structured Story Slides",
@@ -332,11 +332,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
 export const HOW_IT_WORKS_STEPS = [
   {
     number: "01",
-    title: "Tell us what you need.",
+    title: "Share your brief.",
     description:
       "Share your deliverables, references, quantity, expected timeline, and brand direction.",
     detail:
-      "You don't need to write an agency RFP—just tell us what you're trying to ship and when you need it.",
+      "You don't need to write an agency RFP. Just share what you're trying to ship and when you need it.",
   },
   {
     number: "02",
@@ -352,7 +352,7 @@ export const HOW_IT_WORKS_STEPS = [
     description:
       "Briefs, timelines, progress updates, and coordination all flow through one managed process.",
     detail:
-      "GetOpus remains your single point of contact—keeping production moving without chasing threads.",
+      "GetOpus remains your single point of contact, keeping production moving without chasing threads.",
   },
   {
     number: "04",
@@ -366,7 +366,7 @@ export const HOW_IT_WORKS_STEPS = [
     number: "05",
     title: "You receive the final work.",
     description:
-      "Polished, platform-ready files delivered on schedule—ready to publish.",
+      "Polished, platform-ready files delivered on schedule and ready to publish.",
     detail:
       "Consistent quality you can rely on for one-off sprints or recurring monthly content pipelines.",
   },
@@ -461,7 +461,7 @@ export const FAQS = [
   {
     question: "How is GetOpus different from a freelance marketplace or directory?",
     answer:
-      "GetOpus is a managed creative services partner, not a directory. You don't browse profiles or manage freelancers yourself—you send us your brief, and we match the right creative professional, coordinate execution, run quality checks, and deliver the final files.",
+      "GetOpus is a managed creative services partner, not a directory. You don't browse profiles or manage freelancers yourself. Send us your brief, and we match the right creative professional, coordinate execution, run quality checks, and deliver the final files.",
   },
   {
     question: "What services does GetOpus currently offer?",
@@ -476,7 +476,7 @@ export const FAQS = [
   {
     question: "Can marketing agencies work with GetOpus for client execution?",
     answer:
-      "Yes. Marketing and digital agencies are one of our core partner groups—we provide dependable execution support across video editing and social media design with structured quality checks before delivery.",
+      "Yes. Marketing and digital agencies are one of our core partner groups. We provide dependable execution support across video editing and social media design with structured quality checks before delivery.",
   },
   {
     question: "Can I book GetOpus for a single project before committing ongoing?",
@@ -491,8 +491,8 @@ export const FAQS = [
 ] as const;
 
 export const TIMELINE_OPTIONS = [
-  "Within 3–5 days",
-  "1–2 weeks",
+  "Within 48 hours",
+  "Within 3 to 5 days",
   "This month",
   "Ongoing / Recurring",
   "Flexible",

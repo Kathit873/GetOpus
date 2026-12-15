@@ -8,8 +8,8 @@ import { Reveal } from "@/components/Reveal";
 import { DrawRule, WordReveal } from "@/components/MotionPrimitives";
 
 const PEEKABOO_NOTES = [
-  "Psst — zero chasing freelancers.",
-  "Every cut is brief-checked first.",
+  "Psst, zero chasing freelancers.",
+  "Every cut is brief checked first.",
   "One chat. One partner. Sorted.",
   "Built for consistent brand output.",
 ];
@@ -95,7 +95,7 @@ export function WhyGetOpusSection() {
                       </div>
                       <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-dark)]">
                         You experience GetOpus as your main partner and single
-                        point of contact—responsible for alignment, quality
+                        point of contact, responsible for alignment, quality
                         checks, and on-time delivery from start to finish.
                       </p>
                       <Link

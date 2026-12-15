@@ -90,7 +90,7 @@ export function Navbar() {
               href="/contact"
               className="cta-wipe inline-flex items-center justify-center rounded-[2px] bg-[var(--accent-gold)] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-colors duration-300 [--cta-wipe-bg:var(--text-light)]"
             >
-              Get a Quote
+              Get Started
             </Link>
           </Magnetic>
 
@@ -146,7 +146,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="mt-6 inline-flex w-full items-center justify-center rounded-[2px] bg-[var(--accent-gold)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ink-dark)]"
           >
-            Get a Quote
+            Get Started
           </Link>
         </div>
       )}

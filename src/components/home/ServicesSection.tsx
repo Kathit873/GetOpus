@@ -39,7 +39,7 @@ export function ServicesSection() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[var(--text-light-muted)] sm:text-base">
-              Focused creative services businesses and agencies regularly need—
+              Focused creative services businesses and agencies regularly need,
               fulfilled reliably through our vetted creative network.
             </p>
           </div>

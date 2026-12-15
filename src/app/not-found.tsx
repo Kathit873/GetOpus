@@ -60,7 +60,7 @@ export default function NotFound() {
                 href="/contact"
                 className="editorial-link gap-2 border border-[var(--text-light)]/25 bg-transparent px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-light)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
               >
-                <span>Get a Quote</span>
+                <span>Get Started</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>

@@ -37,7 +37,7 @@ export function BrandStoryLoupe({ story }: BrandStoryLoupeProps) {
           <div className="inline-flex items-center gap-2 border border-[var(--ink-dark)]/20 px-3 py-1">
             <Search className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-muted)]">
-              Brand Story — Hover to Inspect with Loupe
+              Brand Story: Hover to Inspect with Loupe
             </span>
           </div>
           <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--ink-dark)] sm:text-3xl">
@@ -60,7 +60,7 @@ export function BrandStoryLoupe({ story }: BrandStoryLoupeProps) {
               Opus
             </p>
             <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-              &ldquo;A work or piece of art&rdquo; — evaluated through detail,
+              &ldquo;A work or piece of art&rdquo;, evaluated through detail,
               care, and lasting craft.
             </p>
           </div>
