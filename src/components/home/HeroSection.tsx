@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Check, Layers, Search } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Check } from "lucide-react";
 import KineticGrid from "@/components/ui/kinetic-grid";
 import { ParallaxLayer } from "@/components/Reveal";
 import { Magnetic, WordReveal } from "@/components/MotionPrimitives";
@@ -44,13 +44,9 @@ const BRIEF_SCOPES = {
   },
 } as const;
 
-type DossierMode = "brief" | "spread" | "loupe";
-
 export function HeroSection() {
   const [activeScope, setActiveScope] = useState<"video" | "design">("video");
-  const [dossierMode, setDossierMode] = useState<DossierMode>("brief");
   const [stampKey, setStampKey] = useState(0);
-  const [loupePos, setLoupePos] = useState({ x: 50, y: 50, active: false });
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const dossierRef = useRef<HTMLDivElement | null>(null);
 
@@ -65,19 +61,11 @@ export function HeroSection() {
       const ry = ((xPct - 50) / 50) * 4.5;
       setTilt({ rx, ry });
     }
-
-    if (dossierMode === "loupe") {
-      setLoupePos({ x: xPct, y: yPct, active: true });
-    }
   };
 
   const handleDossierLeave = () => {
     setTilt({ rx: 0, ry: 0 });
-    setLoupePos((prev) => ({ ...prev, active: false }));
   };
-
-  const isSpread = dossierMode === "spread";
-  const isLoupe = dossierMode === "loupe";
 
   return (
     <section className="on-dark relative overflow-hidden">
@@ -139,112 +127,51 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={() =>
-                  setDossierMode((m) =>
-                    m === "brief" ? "spread" : m === "spread" ? "loupe" : "brief"
-                  )
+                  setActiveScope((s) => (s === "video" ? "design" : "video"))
                 }
                 className="absolute right-8 top-1 z-0 flex items-center gap-1.5 border border-[var(--ink-dark)]/25 bg-[var(--accent-gold)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-all duration-300 group-hover/dossier:-translate-y-3 group-hover/dossier:rotate-2"
               >
                 <span>
-                  {isSpread
-                    ? "Try Loupe →"
-                    : isLoupe
-                    ? "Back to Brief →"
-                    : "Peek Inside →"}
+                  {activeScope === "video"
+                    ? "Social Design →"
+                    : "Video Editing →"}
                 </span>
               </button>
 
               {/* Underlying Sheet 2 */}
               <div
                 aria-hidden="true"
-                className={`absolute inset-x-4 bottom-2 top-8 border border-[var(--ink-dark)]/25 bg-[var(--bg-cream-deep)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isSpread
-                    ? "-translate-x-6 -translate-y-5 -rotate-3 shadow-lg"
-                    : "-translate-x-1.5 translate-y-1.5 -rotate-1 group-hover/dossier:-translate-x-3 group-hover/dossier:-rotate-2"
-                }`}
+                className="absolute inset-x-4 bottom-2 top-8 -translate-x-1.5 translate-y-1.5 -rotate-1 border border-[var(--ink-dark)]/25 bg-[var(--bg-cream-deep)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/dossier:-translate-x-3 group-hover/dossier:-rotate-2"
               >
                 <div className="airmail-stripe h-1.5 w-full opacity-80" />
-                {isSpread && (
-                  <p className="px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-dark)]">
-                    Sheet 02: Vetted Talent Match
-                  </p>
-                )}
               </div>
 
               {/* Underlying Sheet 3 */}
               <div
                 aria-hidden="true"
-                className={`absolute inset-x-4 bottom-2 top-8 border border-[var(--ink-dark)]/25 bg-[#c2baad] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isSpread
-                    ? "translate-x-6 -translate-y-3 rotate-3 shadow-lg"
-                    : "translate-x-2 translate-y-2.5 rotate-1 group-hover/dossier:translate-x-3.5 group-hover/dossier:rotate-2"
-                }`}
-              >
-                {isSpread && (
-                  <p className="px-4 py-2 text-right text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
-                    Sheet 03: Quality Assurance
-                  </p>
-                )}
-              </div>
+                className="absolute inset-x-4 bottom-2 top-8 translate-x-2 translate-y-2.5 rotate-1 border border-[var(--ink-dark)]/25 bg-[#c2baad] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/dossier:translate-x-3.5 group-hover/dossier:rotate-2"
+              />
 
               {/* Main Interactive Paper Dossier with live 3D perspective */}
               <div
                 ref={dossierRef}
                 onMouseMove={handleDossierMove}
                 onMouseLeave={handleDossierLeave}
-                data-cursor="preview"
-                data-cursor-label={isLoupe ? "LOUPE" : "INSPECT"}
                 style={{
-                  transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) ${
-                    isSpread ? "translateY(10px)" : ""
-                  }`,
+                  transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
                 }}
                 className="relative z-10 border border-[var(--ink-dark)]/25 bg-[var(--bg-cream)] text-[var(--ink-dark)] shadow-[10px_10px_0px_rgba(255,98,64,0.28)] transition-transform duration-200 ease-out"
               >
                 <div className="airmail-stripe h-1.5 w-full" />
 
                 <div className="p-6 sm:p-8">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule-light)] pb-4">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-terracotta)]">
-                        Creative Brief Desk
-                      </p>
-                      <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--ink-dark)]">
-                        What we handle for you
-                      </p>
-                    </div>
-
-                    <div
-                      role="group"
-                      aria-label="Inspect brief folder"
-                      className="inline-flex border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)] p-0.5"
-                    >
-                      {(
-                        [
-                          { id: "brief", label: "Brief", icon: Check },
-                          { id: "spread", label: "Spread", icon: Layers },
-                          { id: "loupe", label: "Loupe", icon: Search },
-                        ] as const
-                      ).map((tab) => {
-                        const Icon = tab.icon;
-                        const active = dossierMode === tab.id;
-                        return (
-                          <button
-                            key={tab.id}
-                            type="button"
-                            onClick={() => setDossierMode(tab.id)}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                              active
-                                ? "bg-[var(--ink-dark)] text-[var(--bg-cream)]"
-                                : "text-[var(--ink-muted)] hover:text-[var(--ink-dark)]"
-                            }`}
-                          >
-                            <Icon className="h-3 w-3" />
-                            <span>{tab.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                  <div className="border-b border-[var(--rule-light)] pb-4">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-terracotta)]">
+                      Creative Brief Desk
+                    </p>
+                    <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--ink-dark)]">
+                      What we handle for you
+                    </p>
                   </div>
 
                   {/* Scope Tabs */}
@@ -313,32 +240,7 @@ export function HeroSection() {
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
-
-                  {isLoupe && (
-                    <p className="mt-3 text-[11px] font-medium text-[var(--accent-terracotta)]">
-                      Move your cursor over this card to inspect micro-details with the Diamond Loupe.
-                    </p>
-                  )}
                 </div>
-
-                {isLoupe && loupePos.active && (
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      left: `${loupePos.x}%`,
-                      top: `${loupePos.y}%`,
-                    }}
-                    className="pointer-events-none absolute z-20 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-[var(--ink-dark)] bg-[var(--bg-cream)]/92 p-3 text-center shadow-2xl backdrop-blur-sm"
-                  >
-                    <Search className="h-4 w-4 text-[var(--accent-terracotta)]" />
-                    <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--ink-dark)]">
-                      Loupe Check
-                    </span>
-                    <span className="mt-0.5 text-[9px] leading-tight text-[var(--ink-muted)]">
-                      Audio, cuts &amp; brief verified
-                    </span>
-                  </div>
-                )}
               </div>
             </div>
           </ParallaxLayer>
