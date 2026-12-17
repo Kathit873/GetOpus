@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { RotateCcw, Shapes, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { RotateCcw, Shapes } from "lucide-react";
 import { StickerFlood } from "@/components/ui/sticker-flood";
 import { WordReveal } from "@/components/MotionPrimitives";
 
 export function StickerPlaygroundSection() {
-  const [look, setLook] = useState<"stickers" | "shapes">("stickers");
+  const [look, setLook] = useState<"logos" | "shapes">("logos");
   const [pourKey, setPourKey] = useState(0);
 
   return (
     <section
-      aria-label="Interactive Creative Playground"
+      aria-label="Interactive Brand Playground"
       className="on-dark relative z-10 border-t border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)] transition-colors duration-300"
     >
       {/* Editorial Control Bar (keeps mobile scroll safe outside touch-none canvas) */}
@@ -19,10 +20,10 @@ export function StickerPlaygroundSection() {
         <div className="flex items-center gap-3">
           <span className="h-2 w-2 rounded-full bg-[var(--accent-gold)]" />
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
-            Interactive Studio Toy
+            Interactive Studio Playground
           </p>
           <span className="hidden text-xs text-[var(--text-light-muted)] sm:inline">
-            • Move cursor to splash • Press &amp; hold to pour
+            Move cursor to splash / Press &amp; hold to pour
           </span>
         </div>
 
@@ -34,15 +35,21 @@ export function StickerPlaygroundSection() {
           >
             <button
               type="button"
-              onClick={() => setLook("stickers")}
+              onClick={() => setLook("logos")}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                look === "stickers"
+                look === "logos"
                   ? "bg-[var(--accent-gold)] text-[var(--ink-dark)]"
                   : "text-[var(--text-light-muted)] hover:text-[var(--text-light)]"
               }`}
             >
-              <Sparkles className="h-3 w-3" />
-              <span>Stickers</span>
+              <Image
+                src="/icon-192.png"
+                alt=""
+                width={12}
+                height={12}
+                className="h-3 w-3 rounded-full object-contain"
+              />
+              <span>GetOpus</span>
             </button>
             <button
               type="button"
@@ -72,7 +79,7 @@ export function StickerPlaygroundSection() {
 
       {/* Interactive Flood Canvas */}
       <div className="relative h-[74svh] w-full overflow-hidden bg-[var(--bg-obsidian)] sm:h-[84svh]">
-        {/* Headline behind the pouring stickers */}
+        {/* Headline behind the pouring GetOpus badges */}
         <div className="pointer-events-none absolute inset-x-0 top-[14svh] z-0 flex flex-col items-center px-6 text-center sm:top-[18svh]">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]/85">
             Craft Meets Play
@@ -86,14 +93,14 @@ export function StickerPlaygroundSection() {
           </h2>
           <p className="mt-4 max-w-md text-xs text-[var(--text-light-muted)] sm:text-sm">
             Swipe through the pool or press &amp; hold anywhere inside the frame
-            to stream fresh pieces.
+            to stream fresh GetOpus badges.
           </p>
         </div>
 
         <StickerFlood
           key={`${look}-${pourKey}`}
           look={look}
-          fill={look === "stickers" ? 0.28 : 0.26}
+          fill={look === "logos" ? 0.28 : 0.26}
           size={0.08}
           color="#ff6240"
           className="relative z-10 !h-full"
