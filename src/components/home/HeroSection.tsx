@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Check, Layers, Search } from "lucide-react";
 import KineticGrid from "@/components/ui/kinetic-grid";
 import { ParallaxLayer } from "@/components/Reveal";
-import { DrawRule, Magnetic, WordReveal } from "@/components/MotionPrimitives";
+import { Magnetic, WordReveal } from "@/components/MotionPrimitives";
 
 const BRIEF_SCOPES = {
   video: {
@@ -87,7 +87,7 @@ export function HeroSection() {
       >
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F0A3A]/70 via-transparent to-[#0F0A3A]/90" />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-end gap-14 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
         {/* Left Editorial Copy */}
         <div className="lg:col-span-7">
           <p className="animate-page-enter text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
@@ -128,29 +128,6 @@ export function HeroSection() {
               <span>Explore Services</span>
               <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </a>
-          </div>
-
-          <DrawRule className="mt-12 max-w-xl" delay={300} />
-
-          {/* Interactive Pillars */}
-          <div className="mt-7 grid max-w-xl grid-cols-3 gap-6">
-            {[
-              { code: "01 / Contact", label: "Single Point of Contact" },
-              { code: "02 / Workflow", label: "End-to-End Managed" },
-              { code: "03 / Standard", label: "Brief-Checked Quality" },
-            ].map((item) => (
-              <div
-                key={item.code}
-                className="group transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold)] transition-transform duration-200 group-hover:translate-x-0.5">
-                  {item.code}
-                </p>
-                <p className="mt-1.5 text-sm font-medium text-[var(--text-light)]">
-                  {item.label}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
 

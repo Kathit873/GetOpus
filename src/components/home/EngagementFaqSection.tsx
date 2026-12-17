@@ -1,15 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight, Check, Plus } from "lucide-react";
-import {
-  ENGAGEMENT_OPTIONS,
-  FAQS,
-  TARGET_CUSTOMERS,
-} from "@/config/site";
+import { Plus } from "lucide-react";
+import { FAQS, TARGET_CUSTOMERS } from "@/config/site";
 import { Reveal } from "@/components/Reveal";
-import { DrawRule, Magnetic, WordReveal } from "@/components/MotionPrimitives";
+import { DrawRule, WordReveal } from "@/components/MotionPrimitives";
 
 const PARTNER_PEEK_NOTES = [
   "Weekly Reels & Statics",
@@ -17,84 +12,6 @@ const PARTNER_PEEK_NOTES = [
   "White-Label Overflow",
   "Consistent Authority",
 ];
-
-function TiltEngagementCard({
-  opt,
-  idx,
-}: {
-  opt: (typeof ENGAGEMENT_OPTIONS)[number];
-  idx: number;
-}) {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-  const handleMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-    setTilt({
-      rx: ((50 - yPct) / 50) * 3,
-      ry: ((xPct - 50) / 50) * 4,
-    });
-  };
-
-  return (
-    <Reveal delay={idx * 80}>
-      <article
-        onMouseMove={handleMove}
-        onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-        style={{
-          transform: `perspective(950px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-        }}
-        className="group relative flex h-full flex-col justify-between overflow-hidden border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)]/65 p-8 transition-all duration-200 ease-out hover:border-[var(--ink-dark)]/45 hover:bg-[var(--bg-cream-deep)] hover:shadow-[8px_8px_0px_var(--ink-dark)]"
-      >
-        {/* Rotating Corner Seal Badge */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-5 -top-5 flex h-16 w-16 items-center justify-center rounded-full border border-dashed border-[var(--accent-terracotta)]/50 text-[8px] font-bold uppercase tracking-widest text-[var(--accent-terracotta)] opacity-55 transition-transform duration-700 group-hover:rotate-45 group-hover:opacity-100"
-        >
-          OPUS
-        </div>
-
-        <div>
-          <span className="inline-block border border-[var(--ink-dark)]/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
-            {opt.badge}
-          </span>
-          <h3 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--ink-dark)]">
-            {opt.title}
-          </h3>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
-            {opt.description}
-          </p>
-
-          <ul className="mt-6 space-y-3 border-t border-[var(--rule-light)] pt-5">
-            {opt.highlights.map((bullet) => (
-              <li
-                key={bullet}
-                className="flex items-center gap-3 text-sm font-medium text-[var(--ink-dark)]"
-              >
-                <Check className="h-4 w-4 shrink-0 text-[var(--accent-terracotta)] transition-transform duration-200 group-hover:scale-110" />
-                <span>{bullet}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-8">
-          <Magnetic strength={0.18}>
-            <Link
-              href={`/contact?service=${encodeURIComponent(opt.title)}`}
-              className="cta-wipe inline-flex items-center gap-2 rounded-[2px] bg-[var(--ink-dark)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--bg-cream)] transition-colors hover:text-[var(--ink-dark)] [--cta-wipe-bg:var(--accent-gold)]"
-            >
-              <span>Get Started</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Magnetic>
-        </div>
-      </article>
-    </Reveal>
-  );
-}
 
 export function EngagementFaqSection() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -158,38 +75,8 @@ export function EngagementFaqSection() {
           ))}
         </div>
 
-        {/* Engagement Options */}
-        <div className="mt-24">
-          <Reveal>
-            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-terracotta)]">
-                  Engagement Options
-                </p>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--ink-dark)] sm:text-4xl">
-                  <WordReveal
-                    text="Flexible collaboration, scoped to your brief."
-                    highlightWords={["scoped", "to", "your", "brief."]}
-                    highlightClassName="font-semibold italic text-[var(--accent-terracotta)]"
-                  />
-                </h2>
-              </div>
-              <p className="max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
-                Every quote is tailored to your deliverables, volume, and
-                timeline, never locked into rigid one-size-fits-all tiers.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {ENGAGEMENT_OPTIONS.map((opt, idx) => (
-              <TiltEngagementCard key={opt.title} opt={opt} idx={idx} />
-            ))}
-          </div>
-        </div>
-
         {/* FAQs Smooth Accordion */}
-        <div id="faqs" className="mt-24 pt-20">
+        <div id="faqs" className="mt-20 pt-16">
           <DrawRule tone="light" className="mb-16" />
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">

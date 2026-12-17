@@ -22,6 +22,10 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.getopus.in"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "GetOpus | Your On-Demand Creative Partner",
     template: "%s | GetOpus",
@@ -40,17 +44,38 @@ export const metadata: Metadata = {
   openGraph: {
     title: "GetOpus | Your On-Demand Creative Partner",
     description: SITE_CONFIG.description,
+    url: "https://www.getopus.in",
     type: "website",
     siteName: "GetOpus",
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
     ],
     shortcut: "/favicon.ico",
     apple: "/apple-icon.png",
   },
+};
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "GetOpus",
+      url: "https://www.getopus.in",
+      logo: "https://www.getopus.in/icon-192.png",
+      email: "getopus.official@gmail.com",
+      sameAs: ["https://instagram.com/getopus.in"],
+    },
+    {
+      "@type": "WebSite",
+      name: "GetOpus",
+      url: "https://www.getopus.in",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -64,6 +89,10 @@ export default function RootLayout({
       className={`${inter.variable} ${poppins.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-[var(--bg-obsidian)] text-[var(--text-light)] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
         <ScrollProgressBar />
         <StudioCursor />
         <a
