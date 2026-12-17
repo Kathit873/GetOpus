@@ -18,22 +18,18 @@ const PARTNER_META = [
   {
     icon: Building2,
     note: "Weekly Reels & Statics",
-    focus: "Consistent output without full-time overhead",
   },
   {
     icon: Gem,
     note: "Full Campaign Support",
-    focus: "Cohesive multi-format brand storytelling",
   },
   {
     icon: Briefcase,
     note: "White-Label Overflow",
-    focus: "Dependable execution across client accounts",
   },
   {
     icon: Clapperboard,
     note: "Consistent Authority",
-    focus: "Studio-grade editing matched to your voice",
   },
 ] as const;
 
@@ -41,7 +37,6 @@ export function EngagementFaqSection() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [activePartnerIndex, setActivePartnerIndex] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [cardTilt, setCardTilt] = useState({ rx: 0, ry: 0 });
   const scrollTrackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -50,7 +45,7 @@ export function EngagementFaqSection() {
     const updateFromScroll = () => {
       rafId = 0;
       const track = scrollTrackRef.current;
-      if (!track || window.innerWidth < 1024) return;
+      if (!track) return;
 
       const rect = track.getBoundingClientRect();
       const scrollable = rect.height - window.innerHeight;
@@ -87,7 +82,7 @@ export function EngagementFaqSection() {
   const jumpToChapter = (idx: number) => {
     setActivePartnerIndex(idx);
     const track = scrollTrackRef.current;
-    if (!track || window.innerWidth < 1024) return;
+    if (!track) return;
 
     const rect = track.getBoundingClientRect();
     const scrollable = rect.height - window.innerHeight;
@@ -101,32 +96,21 @@ export function EngagementFaqSection() {
     });
   };
 
-  const handleStageMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-    setCardTilt({
-      rx: ((50 - yPct) / 50) * 3.5,
-      ry: ((xPct - 50) / 50) * 4.5,
-    });
-  };
-
   return (
-    <section className="on-light relative z-10 overflow-x-clip border-t border-[var(--rule-light)] bg-[var(--bg-cream)] py-20 text-[var(--ink-dark)] transition-colors duration-300 lg:py-24">
-      {/* Scroll-Pinned 4-Chapter Showcase (Desktop) + Clean Stacked Cards (Mobile) */}
+    <section className="on-light relative z-10 overflow-x-clip border-t border-[var(--rule-light)] bg-[var(--bg-cream)] text-[var(--ink-dark)] transition-colors duration-300">
+      {/* Unified Mobile & Desktop 4-Scroll Statement Runway (No Right Side Card) */}
       <div
         ref={scrollTrackRef}
-        className="relative mx-auto max-w-7xl px-6 lg:h-[290vh] lg:px-10"
+        className="relative mx-auto h-[240svh] max-w-6xl px-5 sm:h-[260svh] sm:px-6 lg:px-10"
       >
-        <div className="lg:sticky lg:top-20 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:py-8">
-          {/* Heading + Scroll Counter */}
-          <div className="flex flex-col justify-between gap-4 pb-8 lg:flex-row lg:items-end lg:pb-10">
+        <div className="sticky top-16 flex min-h-[calc(100svh-4rem)] flex-col justify-between py-10 sm:top-20 sm:min-h-[calc(100svh-5rem)] sm:py-14 lg:py-16">
+          {/* Top Section Header */}
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--rule-light)] pb-6">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-terracotta)]">
                 Who We Partner With
               </p>
-              <h2 className="mt-2.5 max-w-3xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--ink-dark)] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--ink-dark)] sm:text-4xl lg:text-5xl">
                 <WordReveal
                   text="Built for teams that value consistent output."
                   highlightWords={["consistent", "output."]}
@@ -135,231 +119,150 @@ export function EngagementFaqSection() {
               </h2>
             </div>
 
-            <div className="hidden items-center gap-3 border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)]/80 px-3.5 py-2 lg:flex">
-              <span className="text-[10px] font-bold tabular-nums tracking-[0.18em] text-[var(--accent-terracotta)]">
+            <div className="flex items-center gap-2.5 border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)]/75 px-3 py-1.5">
+              <span className="text-[11px] font-bold tabular-nums tracking-[0.18em] text-[var(--accent-terracotta)]">
                 0{activePartnerIndex + 1} / 0{TARGET_CUSTOMERS.length}
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                Scroll to explore
+              <span className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)] sm:inline">
+                Scroll
               </span>
             </div>
           </div>
 
-          {/* 4-Sentence Split Stage */}
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            {/* Left: Vertical Scrub Progress Bar + 4 Scroll-Illuminated Partner Sentences */}
-            <div className="relative flex gap-5 lg:col-span-6">
-              {/* Vertical Scroll Rail (Desktop) */}
-              <div
-                aria-hidden="true"
-                className="relative hidden w-[3px] shrink-0 overflow-hidden bg-[var(--ink-dark)]/15 lg:block"
-              >
+          {/* Center Kinetic Editorial Statement Stage */}
+          <div className="relative my-auto min-h-[260px] w-full py-6 sm:min-h-[290px]">
+            {TARGET_CUSTOMERS.map((group, idx) => {
+              const meta = PARTNER_META[idx];
+              const Icon = meta.icon;
+              const delta = idx - activePartnerIndex;
+              const isCurrent = delta === 0;
+              const isPast = delta < 0;
+
+              return (
                 <div
+                  key={group.title}
+                  aria-hidden={!isCurrent}
                   style={{
-                    height: `${Math.max(
-                      12,
-                      Math.min(100, scrollProgress * 100 || ((activePartnerIndex + 1) / TARGET_CUSTOMERS.length) * 100)
-                    )}%`,
+                    transform: isCurrent
+                      ? "translate3d(0, 0, 0)"
+                      : isPast
+                      ? "translate3d(0, -28px, 0)"
+                      : "translate3d(0, 28px, 0)",
+                    opacity: isCurrent ? 1 : 0,
+                    pointerEvents: isCurrent ? "auto" : "none",
                   }}
-                  className="w-full bg-[var(--accent-terracotta)] transition-all duration-150 ease-out"
-                />
-              </div>
+                  className="absolute inset-x-0 top-1/2 -translate-y-1/2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                >
+                  {/* Giant Background Numeral */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-6 right-0 font-[family-name:var(--font-display)] text-[6.5rem] font-extrabold leading-none tracking-tighter text-[var(--ink-dark)]/[0.06] select-none sm:text-[11rem]"
+                  >
+                    0{idx + 1}
+                  </span>
 
-              <div className="flex w-full flex-col gap-3">
-                {TARGET_CUSTOMERS.map((group, idx) => {
-                  const isActive = activePartnerIndex === idx;
-                  const meta = PARTNER_META[idx];
-                  const Icon = meta.icon;
+                  <div className="relative z-10 max-w-4xl">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent-terracotta)] text-[var(--bg-cream)]">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-terracotta)]">
+                        0{idx + 1} / {group.label}
+                      </span>
+                      <span className="border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-dark)]">
+                        {meta.note}
+                      </span>
+                    </div>
 
-                  return (
-                    <button
-                      key={group.title}
-                      type="button"
-                      onClick={() => jumpToChapter(idx)}
-                      aria-pressed={isActive}
-                      className={`group relative flex w-full items-start justify-between gap-4 border px-5 py-4 text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isActive
-                          ? "translate-x-1.5 border-[var(--ink-dark)] bg-[var(--ink-dark)] text-[var(--bg-cream)] shadow-[6px_6px_0px_var(--accent-terracotta)]"
-                          : "border-[var(--ink-dark)]/14 bg-[var(--bg-cream-deep)]/40 text-[var(--ink-dark)]/55 hover:border-[var(--ink-dark)]/35 hover:text-[var(--ink-dark)]"
-                      }`}
-                    >
-                      <div className="flex items-start gap-3.5">
-                        <span
-                          className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                            isActive
-                              ? "rotate-6 border-[var(--accent-terracotta)] bg-[var(--accent-terracotta)] text-[var(--bg-cream)]"
-                              : "border-[var(--ink-dark)]/20 bg-[var(--bg-cream)] text-[var(--ink-dark)]/60"
-                          }`}
-                        >
-                          <Icon className="h-4 w-4" />
-                        </span>
+                    <h3 className="mt-5 font-[family-name:var(--font-display)] text-3xl font-bold leading-[1.08] tracking-tight text-[var(--ink-dark)] sm:text-5xl lg:text-[3.5rem]">
+                      {group.title}
+                    </h3>
 
-                        <div>
-                          <span
-                            className={`text-[10px] font-bold tabular-nums tracking-[0.18em] ${
-                              isActive
-                                ? "text-[var(--accent-gold)]"
-                                : "text-[var(--accent-terracotta)]/75"
-                            }`}
-                          >
-                            0{idx + 1} / {group.label}
-                          </span>
-                          <h3
-                            className={`mt-0.5 font-[family-name:var(--font-display)] text-lg font-bold tracking-tight sm:text-xl ${
-                              isActive
-                                ? "text-[var(--bg-cream)] hover:!text-[var(--bg-cream)]"
-                                : "text-current"
-                            }`}
-                          >
-                            {group.title}
-                          </h3>
-                          <p
-                            className={`mt-1 text-xs leading-relaxed transition-all duration-300 ${
-                              isActive
-                                ? "max-h-20 text-[var(--bg-cream)]/85 opacity-100 hover:!text-[var(--bg-cream)]"
-                                : "max-h-0 overflow-hidden opacity-0 lg:hidden"
-                            }`}
-                          >
-                            {group.description}
-                          </p>
-                        </div>
-                      </div>
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-xl">
+                      {group.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
-                      <ArrowUpRight
-                        className={`mt-1 h-4 w-4 shrink-0 transition-transform duration-300 ${
+          {/* Bottom 4-Segment Responsive Scrub Strip + CTA */}
+          <div className="border-t border-[var(--rule-light)] pt-5">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-4">
+              {TARGET_CUSTOMERS.map((group, idx) => {
+                const isActive = idx === activePartnerIndex;
+                const segStart = idx / TARGET_CUSTOMERS.length;
+                const segSpan = 1 / TARGET_CUSTOMERS.length;
+                const segFill = Math.min(
+                  100,
+                  Math.max(0, ((scrollProgress - segStart) / segSpan) * 100)
+                );
+
+                return (
+                  <button
+                    key={group.label}
+                    type="button"
+                    onClick={() => jumpToChapter(idx)}
+                    aria-pressed={isActive}
+                    className="group text-left"
+                  >
+                    <div className="h-[3px] w-full overflow-hidden bg-[var(--ink-dark)]/15">
+                      <div
+                        style={{
+                          width: `${
+                            idx < activePartnerIndex
+                              ? 100
+                              : isActive
+                              ? Math.max(18, segFill)
+                              : 0
+                          }%`,
+                        }}
+                        className="h-full bg-[var(--accent-terracotta)] transition-all duration-150 ease-out"
+                      />
+                    </div>
+                    <div className="mt-2.5 flex items-center justify-between gap-2">
+                      <span
+                        className={`text-[11px] font-bold uppercase tracking-[0.14em] transition-colors ${
                           isActive
-                            ? "translate-x-0.5 -translate-y-0.5 text-[var(--accent-gold)]"
-                            : "opacity-40 group-hover:opacity-100"
+                            ? "text-[var(--ink-dark)]"
+                            : "text-[var(--ink-muted)]/65 group-hover:text-[var(--ink-dark)]"
+                        }`}
+                      >
+                        0{idx + 1} {group.label}
+                      </span>
+                      <ArrowUpRight
+                        className={`h-3 w-3 shrink-0 transition-opacity ${
+                          isActive
+                            ? "text-[var(--accent-terracotta)] opacity-100"
+                            : "opacity-0 group-hover:opacity-60"
                         }`}
                       />
-                    </button>
-                  );
-                })}
-              </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Right: 4-Card Stacked Scroll-Scrubbed Indigo Spotlight Deck */}
-            <div className="lg:col-span-6">
-              <div
-                onMouseMove={handleStageMove}
-                onMouseLeave={() => setCardTilt({ rx: 0, ry: 0 })}
-                style={{
-                  transform: `perspective(1100px) rotateX(${cardTilt.rx}deg) rotateY(${cardTilt.ry}deg)`,
-                }}
-                className="relative h-[380px] transition-transform duration-200 ease-out sm:h-[400px]"
-              >
-                {/* Backing Accent Sheet */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rotate-2 border border-[var(--ink-dark)]/20 bg-[var(--accent-terracotta)]/25"
-                />
-
-                {TARGET_CUSTOMERS.map((group, idx) => {
-                  const meta = PARTNER_META[idx];
-                  const Icon = meta.icon;
-                  const delta = idx - activePartnerIndex;
-                  const isCurrent = delta === 0;
-                  const isPast = delta < 0;
-
-                  return (
-                    <div
-                      key={group.title}
-                      aria-hidden={!isCurrent}
-                      style={{
-                        transform: isCurrent
-                          ? "translate3d(0, 0, 0) scale(1) rotate(0deg)"
-                          : isPast
-                          ? "translate3d(0, -34px, 0) scale(0.95) rotate(-2deg)"
-                          : `translate3d(0, ${Math.min(delta * 14, 28)}px, 0) scale(${Math.max(
-                              0.92,
-                              1 - delta * 0.03
-                            )}) rotate(${Math.min(delta * 1.2, 2.5)}deg)`,
-                        opacity: isCurrent ? 1 : isPast ? 0 : 0.25,
-                        zIndex: isCurrent
-                          ? 20
-                          : TARGET_CUSTOMERS.length - Math.abs(delta),
-                        pointerEvents: isCurrent ? "auto" : "none",
-                      }}
-                      className="on-dark absolute inset-0 flex flex-col justify-between overflow-hidden border border-[var(--ink-dark)] bg-[var(--bg-obsidian)] p-8 text-[var(--text-light)] shadow-[10px_10px_0px_var(--accent-terracotta)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-10"
-                    >
-                      <div className="airmail-stripe absolute inset-x-0 top-0 h-1.5" />
-
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,98,64,0.3)_0%,rgba(15,10,58,0)_70%)]"
-                      />
-
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -bottom-7 right-4 font-[family-name:var(--font-display)] text-[8.5rem] font-extrabold leading-none tracking-tighter text-white/[0.05] select-none"
-                      >
-                        0{idx + 1}
-                      </span>
-
-                      <div className="relative z-10">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <span className="inline-flex items-center gap-2 border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent-gold)]">
-                            <Icon className="h-3.5 w-3.5" />
-                            <span>0{idx + 1} / {group.label}</span>
-                          </span>
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-light-muted)]">
-                            {meta.note}
-                          </span>
-                        </div>
-
-                        <h3 className="mt-7 font-[family-name:var(--font-display)] text-2xl font-bold leading-tight text-[var(--text-light)] sm:text-3xl lg:text-4xl">
-                          {group.title}
-                        </h3>
-
-                        <p className="mt-4 max-w-lg text-sm leading-relaxed text-[var(--text-light-muted)] sm:text-base">
-                          {group.description}
-                        </p>
-                      </div>
-
-                      <div className="relative z-10 border-t border-white/12 pt-5">
-                        <div className="flex flex-wrap items-center justify-between gap-4">
-                          <p className="text-xs font-medium tracking-wide text-[var(--bg-cream)]/85">
-                            {meta.focus}
-                          </p>
-                          <Magnetic strength={0.18}>
-                            <Link
-                              href={`/contact?service=${encodeURIComponent(group.label)}`}
-                              tabIndex={isCurrent ? 0 : -1}
-                              className="cta-wipe inline-flex items-center gap-2 rounded-[2px] bg-[var(--accent-gold)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-colors [--cta-wipe-bg:var(--text-light)]"
-                            >
-                              <span>Work With Us</span>
-                              <ArrowUpRight className="h-3.5 w-3.5" />
-                            </Link>
-                          </Magnetic>
-                        </div>
-
-                        {/* Horizontal Chapter Progress Dots */}
-                        <div className="mt-4 flex items-center gap-1.5">
-                          {TARGET_CUSTOMERS.map((dotGroup, dotIdx) => (
-                            <span
-                              key={dotGroup.title}
-                              className={`h-1 transition-all duration-300 ${
-                                dotIdx === idx
-                                  ? "w-8 bg-[var(--accent-gold)]"
-                                  : dotIdx < idx
-                                  ? "w-3 bg-[var(--accent-gold)]/50"
-                                  : "w-2 bg-white/20"
-                              }`}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="mt-5 flex justify-end">
+              <Magnetic strength={0.18}>
+                <Link
+                  href={`/contact?service=${encodeURIComponent(
+                    TARGET_CUSTOMERS[activePartnerIndex].label
+                  )}`}
+                  className="cta-wipe inline-flex items-center gap-2 rounded-[2px] bg-[var(--ink-dark)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--bg-cream)] transition-colors hover:text-[var(--ink-dark)] [--cta-wipe-bg:var(--accent-gold)]"
+                >
+                  <span>Get Started</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </Magnetic>
             </div>
           </div>
         </div>
       </div>
 
       {/* FAQs Smooth Accordion */}
-      <div id="faqs" className="mx-auto mt-16 max-w-7xl px-6 pt-16 lg:mt-20 lg:px-10">
+      <div id="faqs" className="mx-auto max-w-7xl px-6 pb-24 pt-16 sm:px-6 lg:px-10 lg:pb-32">
         <DrawRule tone="light" className="mb-16" />
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
