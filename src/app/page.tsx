@@ -4,7 +4,6 @@ import { IntroMarqueeSection } from "@/components/home/IntroMarqueeSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { StickerPlaygroundSection } from "@/components/home/StickerPlaygroundSection";
-import { WhyGetOpusSection } from "@/components/home/WhyGetOpusSection";
 import { EngagementFaqSection } from "@/components/home/EngagementFaqSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
@@ -20,7 +19,6 @@ export default function HomePage() {
       <HeroSection />
       <IntroMarqueeSection />
       <ServicesSection />
-      <WhyGetOpusSection />
       <ProcessSection />
       <StickerPlaygroundSection />
       <EngagementFaqSection />
