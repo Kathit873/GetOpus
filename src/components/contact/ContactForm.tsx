@@ -197,12 +197,8 @@ export function ContactForm() {
         )}
 
         <div className="mt-6 border border-[var(--ink-dark)]/15 bg-[var(--bg-cream-deep)]/70 p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
-          <strong className="text-[var(--ink-dark)]">Integration Note:</strong> Connect
-          your email notifications and Notion / spreadsheet lead tracker inside{" "}
-          <code className="font-semibold text-[var(--ink-dark)]">
-            src/app/api/contact/route.ts
-          </code>
-          .
+          {serverMessage ||
+            "Our team will review your project brief and follow up via email or WhatsApp."}
         </div>
 
         <button
