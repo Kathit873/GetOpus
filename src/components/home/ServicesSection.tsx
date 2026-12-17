@@ -25,23 +25,17 @@ export function ServicesSection() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
-                Services
-              </p>
-              <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-light)] sm:text-4xl lg:text-5xl">
-                <WordReveal
-                  text="Social & digital content done right."
-                  highlightWords={["done", "right."]}
-                  highlightClassName="font-semibold italic text-[var(--accent-gold)]"
-                />
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-[var(--text-light-muted)] sm:text-base">
-              Focused creative services businesses and agencies regularly need,
-              fulfilled reliably through our vetted creative network.
+          <div className="pb-10">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+              Services
             </p>
+            <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-light)] sm:text-4xl lg:text-5xl">
+              <WordReveal
+                text="Social & digital content done right."
+                highlightWords={["done", "right."]}
+                highlightClassName="font-semibold italic text-[var(--accent-gold)]"
+              />
+            </h2>
           </div>
         </Reveal>
 

@@ -34,7 +34,7 @@ const BRIEF_SCOPES = {
       },
       {
         title: "Campaign Instagram Stories",
-        note: "Launch announcements, offers & safe zones",
+        note: "Launch announcements & offer frames",
       },
       {
         title: "Brand-Aligned Static Posts",
