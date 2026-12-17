@@ -54,7 +54,7 @@ export function ServicesSection() {
                 <article
                   onMouseEnter={() => setHoveredId(service.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className="group relative grid items-start gap-6 overflow-hidden py-8 transition-all duration-300 lg:grid-cols-12 lg:gap-8 lg:px-5"
+                  className="group relative flex flex-col justify-between gap-5 overflow-hidden py-7 transition-all duration-300 sm:flex-row sm:items-center lg:px-5"
                 >
                   {/* Animated background sweep */}
                   <div
@@ -64,8 +64,8 @@ export function ServicesSection() {
                     }`}
                   />
 
-                  {/* Index & Category */}
-                  <div className="flex items-center gap-5 lg:col-span-4">
+                  {/* Index & Title */}
+                  <div className="flex items-center gap-5 sm:gap-7">
                     <span
                       className={`text-sm font-semibold tabular-nums tracking-[0.16em] text-[var(--accent-gold)] transition-transform duration-300 ${
                         isHovered ? "translate-x-1.5 scale-110" : ""
@@ -73,35 +73,13 @@ export function ServicesSection() {
                     >
                       {service.number}
                     </span>
-                    <div>
-                      <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--text-light)] transition-transform duration-300 group-hover:translate-x-1 sm:text-2xl">
-                        {service.title}
-                      </h3>
-                      <p className="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-[var(--text-light-muted)]">
-                        {service.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Description & Deliverables */}
-                  <div className="lg:col-span-5">
-                    <p className="text-sm leading-relaxed text-[var(--text-light-muted)] sm:text-base">
-                      {service.description}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {service.deliverables.map((item) => (
-                        <span
-                          key={item}
-                          className="border border-[var(--rule-dark)] bg-[var(--bg-obsidian)] px-3 py-1 text-xs font-medium text-[var(--text-light)]/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
+                    <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--text-light)] transition-transform duration-300 group-hover:translate-x-1 sm:text-2xl">
+                      {service.title}
+                    </h3>
                   </div>
 
                   {/* Peekaboo Mini Format Card + Action */}
-                  <div className="relative flex items-center justify-between gap-4 lg:col-span-3 lg:justify-end">
+                  <div className="relative flex shrink-0 items-center justify-between gap-4 sm:justify-end">
                     {/* Peekaboo Paper Tag that pops up on row hover */}
                     <div
                       aria-hidden="true"
