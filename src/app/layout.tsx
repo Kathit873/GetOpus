@@ -5,7 +5,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StudioCursor } from "@/components/StudioCursor";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
-import { StudioThemeDock } from "@/components/StudioThemeDock";
 import { SITE_CONFIG } from "@/config/site";
 
 const inter = Inter({
@@ -44,6 +43,14 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "GetOpus",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -70,7 +77,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <StudioThemeDock />
       </body>
     </html>
   );

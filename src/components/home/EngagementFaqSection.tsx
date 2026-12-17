@@ -86,7 +86,7 @@ function TiltEngagementCard({
               href={`/contact?service=${encodeURIComponent(opt.title)}`}
               className="cta-wipe inline-flex items-center gap-2 rounded-[2px] bg-[var(--ink-dark)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--bg-cream)] transition-colors hover:text-[var(--ink-dark)] [--cta-wipe-bg:var(--accent-gold)]"
             >
-              <span>Request Custom Quote</span>
+              <span>Get Started</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </Magnetic>

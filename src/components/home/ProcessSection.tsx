@@ -1,22 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import React, { useState } from "react";
 import { HOW_IT_WORKS_STEPS } from "@/config/site";
 import { Reveal } from "@/components/Reveal";
 import { DrawRule, WordReveal } from "@/components/MotionPrimitives";
 
 export function ProcessSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(false);
-
-  useEffect(() => {
-    if (!autoPlay) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HOW_IT_WORKS_STEPS.length);
-    }, 2600);
-    return () => window.clearInterval(timer);
-  }, [autoPlay]);
 
   return (
     <section
@@ -25,44 +15,17 @@ export function ProcessSection() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
-                How It Works
-              </p>
-              <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-light)] sm:text-4xl lg:text-5xl">
-                <WordReveal
-                  text="Five clear steps from brief to delivery."
-                  highlightWords={["brief", "to", "delivery."]}
-                  highlightClassName="font-semibold italic text-[var(--accent-gold)]"
-                />
-              </h2>
-            </div>
-
-            <div className="flex flex-col items-start gap-4 lg:items-end">
-              <p className="max-w-md text-sm leading-relaxed text-[var(--text-light-muted)] sm:text-base lg:text-right">
-                You experience GetOpus as one responsive partner, while we
-                handle talent selection, coordination, and quality review behind
-                the scenes.
-              </p>
-              <button
-                type="button"
-                onClick={() => setAutoPlay((p) => !p)}
-                className="inline-flex items-center gap-2 border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-light)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
-              >
-                {autoPlay ? (
-                  <>
-                    <Pause className="h-3 w-3" />
-                    <span>Pause Sequence</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-3 w-3" />
-                    <span>Play Sequence</span>
-                  </>
-                )}
-              </button>
-            </div>
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+              How It Works
+            </p>
+            <h2 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-light)] sm:text-4xl lg:text-5xl">
+              <WordReveal
+                text="Five clear steps from brief to delivery."
+                highlightWords={["brief", "to", "delivery."]}
+                highlightClassName="font-semibold italic text-[var(--accent-gold)]"
+              />
+            </h2>
           </div>
         </Reveal>
 
@@ -88,13 +51,8 @@ export function ProcessSection() {
               <Reveal key={step.number} delay={index * 55}>
                 <button
                   type="button"
-                  onClick={() => {
-                    setAutoPlay(false);
-                    setActiveIndex(index);
-                  }}
-                  onMouseEnter={() => {
-                    if (!autoPlay) setActiveIndex(index);
-                  }}
+                  onClick={() => setActiveIndex(index)}
+                  onMouseEnter={() => setActiveIndex(index)}
                   aria-pressed={isActive}
                   className={`group relative flex h-full w-full flex-col justify-between overflow-hidden p-6 text-left transition-all duration-300 ${
                     isActive
