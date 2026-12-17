@@ -86,26 +86,26 @@ export function ProcessSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="on-dark relative z-10 overflow-hidden border-t border-[var(--rule-dark)] bg-[var(--bg-obsidian)] py-24 transition-colors duration-300 lg:py-32"
+      className="on-light relative z-10 overflow-hidden border-t border-[var(--rule-light)] bg-[var(--bg-cream)] py-24 text-[var(--ink-dark)] transition-colors duration-300 lg:py-32"
     >
       {/* Subtle architectural dot backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(rgba(216,210,199,0.22)_1px,transparent_1px)] [background-size:26px_26px]"
+        className="pointer-events-none absolute inset-0 opacity-35 [background-image:radial-gradient(rgba(15,10,58,0.16)_1px,transparent_1px)] [background-size:26px_26px]"
       />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-terracotta)]">
                 How It Works
               </p>
-              <h2 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-light)] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--ink-dark)] sm:text-4xl lg:text-5xl">
                 <WordReveal
                   text="Five clear steps from brief to delivery."
                   highlightWords={["brief", "to", "delivery."]}
-                  highlightClassName="font-semibold italic text-[var(--accent-gold)]"
+                  highlightClassName="font-semibold italic text-[var(--accent-terracotta)]"
                 />
               </h2>
             </div>
@@ -114,9 +114,9 @@ export function ProcessSection() {
             <div className="flex items-center gap-3 self-start lg:self-auto">
               <div
                 aria-label="Step progress indicator"
-                className="flex items-center gap-1.5 border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)] px-3 py-2"
+                className="flex items-center gap-1.5 border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)]/75 px-3 py-2"
               >
-                <span className="mr-1 text-[10px] font-bold tabular-nums tracking-[0.18em] text-[var(--accent-gold)]">
+                <span className="mr-1 text-[10px] font-bold tabular-nums tracking-[0.18em] text-[var(--accent-terracotta)]">
                   0{activeIndex + 1} / 0{HOW_IT_WORKS_STEPS.length}
                 </span>
                 {HOW_IT_WORKS_STEPS.map((step, i) => (
@@ -127,8 +127,8 @@ export function ProcessSection() {
                     onClick={() => setActiveIndex(i)}
                     className={`h-1.5 transition-all duration-300 ${
                       activeIndex === i
-                        ? "w-6 bg-[var(--accent-gold)]"
-                        : "w-2 bg-[var(--text-light)]/25 hover:bg-[var(--text-light)]/55"
+                        ? "w-6 bg-[var(--accent-terracotta)]"
+                        : "w-2 bg-[var(--ink-dark)]/25 hover:bg-[var(--ink-dark)]/55"
                     }`}
                   />
                 ))}
@@ -138,7 +138,7 @@ export function ProcessSection() {
                 type="button"
                 onClick={() => setIsAutoPlaying((p) => !p)}
                 aria-label={isAutoPlaying ? "Pause step sequence" : "Play step sequence"}
-                className="inline-flex items-center gap-1.5 border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-light)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+                className="inline-flex items-center gap-1.5 border border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)]/75 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-dark)] transition-colors hover:border-[var(--accent-terracotta)] hover:text-[var(--accent-terracotta)]"
               >
                 {isAutoPlaying ? (
                   <Pause className="h-3 w-3" />
@@ -168,7 +168,7 @@ export function ProcessSection() {
             <path
               d={CURVE_PATH}
               fill="none"
-              stroke="rgba(216, 210, 199, 0.16)"
+              stroke="rgba(15, 10, 58, 0.18)"
               strokeWidth="2"
               strokeDasharray="6 8"
             />
@@ -197,15 +197,15 @@ export function ProcessSection() {
                       cx={node.coords.x}
                       cy={node.coords.y}
                       r="14"
-                      fill="rgba(255, 98, 64, 0.22)"
+                      fill="rgba(255, 98, 64, 0.2)"
                     />
                   )}
                   <circle
                     cx={node.coords.x}
                     cy={node.coords.y}
                     r={current ? 6 : 4}
-                    fill={reached ? "#FF6240" : "#0F0A3A"}
-                    stroke={reached ? "#FF6240" : "rgba(216, 210, 199, 0.4)"}
+                    fill={reached ? "#FF6240" : "#D8D2C7"}
+                    stroke={reached ? "#FF6240" : "rgba(15, 10, 58, 0.35)"}
                     strokeWidth="2"
                     style={{ transition: "all 350ms ease" }}
                   />
@@ -232,11 +232,11 @@ export function ProcessSection() {
                       visual.offsetClass
                     } ${
                       isActive
-                        ? "on-light -translate-y-3 !rotate-0 border-[var(--ink-dark)] bg-[var(--bg-cream)] text-[var(--ink-dark)] shadow-[8px_8px_0px_var(--accent-gold)]"
-                        : "border-[var(--rule-dark)] bg-[#140F4A]/90 text-[var(--text-light)] hover:-translate-y-1.5 hover:border-[var(--accent-gold)]/55 hover:bg-[#19135B]"
+                        ? "on-dark -translate-y-3 !rotate-0 border-[var(--ink-dark)] bg-[var(--bg-obsidian)] text-[var(--text-light)] shadow-[8px_8px_0px_var(--accent-terracotta)]"
+                        : "border-[var(--ink-dark)]/18 bg-[var(--bg-cream-deep)]/65 text-[var(--ink-dark)] hover:-translate-y-1.5 hover:border-[var(--ink-dark)]/50 hover:bg-[var(--bg-cream-deep)]"
                     }`}
                   >
-                    {/* Top Airmail Accent Bar on Active Cream Card */}
+                    {/* Top Airmail Accent Bar on Active Card */}
                     <div
                       aria-hidden="true"
                       className={`airmail-stripe absolute inset-x-0 top-0 h-1.5 transition-opacity duration-300 ${
@@ -249,8 +249,8 @@ export function ProcessSection() {
                       aria-hidden="true"
                       className={`pointer-events-none absolute -bottom-4 -right-2 font-[family-name:var(--font-display)] text-[5.5rem] font-extrabold leading-none tracking-tighter select-none transition-all duration-500 ${
                         isActive
-                          ? "scale-105 text-[var(--ink-dark)]/[0.08]"
-                          : "text-[var(--text-light)]/[0.05] group-hover:text-[var(--accent-gold)]/[0.12]"
+                          ? "scale-105 text-white/[0.06]"
+                          : "text-[var(--ink-dark)]/[0.06] group-hover:text-[var(--accent-terracotta)]/[0.14]"
                       }`}
                     >
                       {step.number}
@@ -262,8 +262,8 @@ export function ProcessSection() {
                         <span
                           className={`text-xs font-bold tabular-nums tracking-[0.18em] transition-colors ${
                             isActive
-                              ? "text-[var(--accent-terracotta)]"
-                              : "text-[var(--accent-gold)]"
+                              ? "text-[var(--accent-gold)]"
+                              : "text-[var(--accent-terracotta)]"
                           }`}
                         >
                           {step.number}
@@ -271,8 +271,8 @@ export function ProcessSection() {
                         <span
                           className={`border px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.16em] transition-colors ${
                             isActive
-                              ? "border-[var(--ink-dark)]/20 bg-[var(--bg-cream-deep)] text-[var(--ink-dark)]"
-                              : "border-[var(--rule-dark)] bg-[var(--bg-obsidian)]/60 text-[var(--text-light-muted)]"
+                              ? "border-white/20 bg-white/10 text-[var(--text-light)]"
+                              : "border-[var(--ink-dark)]/18 bg-[var(--bg-cream)] text-[var(--ink-muted)]"
                           }`}
                         >
                           {visual.tag}
@@ -282,8 +282,8 @@ export function ProcessSection() {
                       <div
                         className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-500 ${
                           isActive
-                            ? "rotate-6 scale-110 border-[var(--accent-terracotta)]/40 bg-[var(--accent-terracotta)] text-[var(--bg-cream)]"
-                            : "border-[var(--rule-dark)] bg-[var(--bg-obsidian)]/70 text-[var(--accent-gold)] group-hover:scale-105"
+                            ? "rotate-6 scale-110 border-[var(--accent-gold)] bg-[var(--accent-gold)] text-[var(--ink-dark)]"
+                            : "border-[var(--ink-dark)]/18 bg-[var(--bg-cream)] text-[var(--accent-terracotta)] group-hover:scale-105"
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -295,8 +295,8 @@ export function ProcessSection() {
                       <h3
                         className={`font-[family-name:var(--font-display)] text-lg font-bold leading-snug tracking-tight transition-transform duration-300 group-hover:translate-x-0.5 sm:text-xl ${
                           isActive
-                            ? "text-[var(--ink-dark)] hover:!text-[var(--ink-dark)]"
-                            : "text-[var(--text-light)]"
+                            ? "text-[var(--text-light)] hover:!text-[var(--text-light)]"
+                            : "text-[var(--ink-dark)] hover:!text-[var(--ink-dark)]"
                         }`}
                       >
                         {step.title}
@@ -308,15 +308,15 @@ export function ProcessSection() {
                       <span
                         className={`h-[2px] transition-all duration-500 ${
                           isActive
-                            ? "w-10 bg-[var(--accent-terracotta)]"
-                            : "w-4 bg-[var(--text-light)]/25 group-hover:w-8 group-hover:bg-[var(--accent-gold)]"
+                            ? "w-10 bg-[var(--accent-gold)]"
+                            : "w-4 bg-[var(--ink-dark)]/25 group-hover:w-8 group-hover:bg-[var(--accent-terracotta)]"
                         }`}
                       />
                       <span
                         className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
                           isActive
-                            ? "scale-125 bg-[var(--accent-terracotta)]"
-                            : "bg-[var(--text-light)]/30"
+                            ? "scale-125 bg-[var(--accent-gold)]"
+                            : "bg-[var(--ink-dark)]/30"
                         }`}
                       />
                     </div>

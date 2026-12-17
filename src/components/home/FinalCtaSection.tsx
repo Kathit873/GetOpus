@@ -18,10 +18,10 @@ export function FinalCtaSection({
   ctaLabel = "Get Started",
 }: FinalCtaSectionProps) {
   return (
-    <section className="on-dark relative z-10 border-t border-[var(--rule-dark)] bg-[var(--bg-obsidian)] py-24 transition-colors duration-300 lg:py-32">
+    <section className="on-light relative z-10 border-t border-[var(--rule-light)] bg-[var(--bg-cream)] py-24 transition-colors duration-300 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal variant="scale">
-          <div className="border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)]">
+          <div className="on-dark border border-[var(--ink-dark)] bg-[var(--bg-obsidian)] shadow-[12px_12px_0px_var(--accent-terracotta)]">
             <div className="airmail-stripe h-1.5 w-full" />
             <div className="px-8 py-16 text-center sm:px-14 sm:py-24">
               <div className="mx-auto max-w-4xl">
