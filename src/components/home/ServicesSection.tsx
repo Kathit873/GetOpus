@@ -31,7 +31,7 @@ export function ServicesSection() {
             </p>
             <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--text-light)] sm:text-4xl lg:text-5xl">
               <WordReveal
-                text="Social & digital content done right."
+                text="Social media and digital content done right."
                 highlightWords={["done", "right."]}
                 highlightClassName="font-semibold italic text-[var(--accent-gold)]"
               />
