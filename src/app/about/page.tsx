@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { DrawRule, Magnetic, WordReveal } from "@/components/MotionPrimitives";
 import { BrandStoryLoupe } from "@/components/about/BrandStoryLoupe";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { VantaClouds } from "@/components/ui/vanta-clouds";
 
 export const metadata: Metadata = {
   title: "About",
@@ -28,31 +29,52 @@ const WHAT_WE_ARE_NOT = [
 export default function AboutPage() {
   return (
     <div className="bg-[var(--bg-obsidian)] transition-colors duration-300">
-      {/* Editorial Hero (Dark Obsidian) */}
-      <section className="on-dark relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="max-w-4xl">
-            <p className="animate-page-enter text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
-              About GetOpus
-            </p>
-            <h1 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.06] tracking-tight text-[var(--text-light)] sm:text-5xl lg:text-6xl">
-              <WordReveal
-                text="Getting creative work done shouldn't be complicated."
-                highlightWords={["complicated."]}
-                highlightClassName="font-semibold italic text-[var(--accent-gold)]"
-              />
-            </h1>
-            <p className="mt-7 max-w-3xl text-base leading-relaxed text-[var(--text-light-muted)] sm:text-lg">
-              Businesses often spend time finding video editors, designers and
-              other creative professionals, managing communication and making sure
-              everything is delivered on time. GetOpus makes this easier. We help
-              businesses and marketing agencies get their creative work done by
-              finding the right professionals and managing the entire process.
-              From understanding your requirements to coordinating the work and
-              delivering the final output, we take care of it.
-            </p>
+      {/* Editorial Hero (Dark Obsidian + Vanta Clouds) */}
+      <section className="on-dark relative overflow-hidden">
+        <VantaClouds
+          backgroundColor="#0F0A3A"
+          skyColor="#0F0A3A"
+          cloudColor="#7B738F"
+          cloudShadowColor="#130D47"
+          sunColor="#FF6240"
+          sunlightColor="#FF6240"
+          sunGlareColor="#D8D2C7"
+          speed={0.85}
+          className="pt-32 pb-20 lg:pt-40 lg:pb-28"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#0F0A3A]/80 via-[#0F0A3A]/45 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#0F0A3A]/50 via-transparent to-[#0F0A3A]/75"
+          />
+
+          <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
+            <div className="max-w-4xl">
+              <p className="animate-page-enter text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold)]">
+                About GetOpus
+              </p>
+              <h1 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.06] tracking-tight text-[var(--text-light)] sm:text-5xl lg:text-6xl">
+                <WordReveal
+                  text="Getting creative work done shouldn't be complicated."
+                  highlightWords={["complicated."]}
+                  highlightClassName="font-semibold italic text-[var(--accent-gold)]"
+                />
+              </h1>
+              <p className="mt-7 max-w-3xl text-base leading-relaxed text-[var(--text-light)]/85 sm:text-lg">
+                Businesses often spend time finding video editors, designers and
+                other creative professionals, managing communication and making sure
+                everything is delivered on time. GetOpus makes this easier. We help
+                businesses and marketing agencies get their creative work done by
+                finding the right professionals and managing the entire process.
+                From understanding your requirements to coordinating the work and
+                delivering the final output, we take care of it.
+              </p>
+            </div>
           </div>
-        </div>
+        </VantaClouds>
       </section>
 
       {/* Brand Story (with interactive Loupe), Mission & Vision */}
