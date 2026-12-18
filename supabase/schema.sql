@@ -24,3 +24,7 @@ create index if not exists enquiries_created_at_idx
 
 -- Lock down public/anon access; server API uses SUPABASE_SERVICE_ROLE_KEY
 alter table public.enquiries enable row level security;
+
+grant usage on schema public to service_role;
+grant all on table public.enquiries to service_role;
+revoke all on table public.enquiries from anon, authenticated;
