@@ -6,6 +6,9 @@ import { WordReveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Contact",
+  alternates: {
+    canonical: "/contact",
+  },
   description:
     "Have a project in mind? Share your video editing or social media design requirements with GetOpus to get started.",
 };

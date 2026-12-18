@@ -23,9 +23,6 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.getopus.in"),
-  alternates: {
-    canonical: "/",
-  },
   title: {
     default: "GetOpus | Your On-Demand Creative Partner",
     template: "%s | GetOpus",

@@ -10,6 +10,9 @@ import { VantaClouds } from "@/components/ui/vanta-clouds";
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: {
+    canonical: "/about",
+  },
   description:
     "Learn how GetOpus helps businesses, brands, and agencies get video editing and graphic design work done through a single managed creative partner.",
 };
