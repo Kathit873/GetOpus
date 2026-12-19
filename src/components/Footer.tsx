@@ -159,16 +159,14 @@ export function Footer() {
               href="https://wa.me/917990948702"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat with Itsah Software Solutions on WhatsApp at +91 7990948702"
-              className="group inline-flex items-center gap-2.5 border border-[var(--rule-dark)] bg-[var(--bg-obsidian-soft)]/60 px-3.5 py-2 text-xs text-[var(--text-light-muted)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--text-light)]"
+              aria-label="Chat on WhatsApp at +91 7990948702"
+              className="group inline-flex items-center gap-1.5 text-[11px] text-[var(--text-light-muted)]/85 transition-colors hover:text-[var(--text-light)]"
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366] transition-transform duration-200 group-hover:scale-110">
-                <WhatsAppIcon className="h-3.5 w-3.5" />
+              <span>Managed by</span>
+              <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366] transition-transform duration-200 group-hover:scale-110">
+                <WhatsAppIcon className="h-3 w-3" />
               </span>
-              <span className="font-medium text-[var(--text-light)]">
-                Itsah Software Solutions
-              </span>
-              <span className="text-[var(--accent-gold)] tabular-nums">
+              <span className="font-medium text-[var(--text-light)]/90 tabular-nums transition-colors group-hover:text-[var(--accent-gold)]">
                 +91 7990948702
               </span>
             </a>
